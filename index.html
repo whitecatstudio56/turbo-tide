@@ -17,7 +17,7 @@
   /* ---------- Opening ---------- */
   #opening{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
     background:radial-gradient(120% 90% at 50% 20%,#8ff0e6 0%,#1aa6b7 45%,#0b6e7d 100%);cursor:pointer}
-  #opening .cat{width:min(44vw,200px);animation:pop 1s cubic-bezier(.2,1.6,.4,1) both,bob 2.2s ease-in-out 1s infinite;filter:drop-shadow(0 14px 22px rgba(0,40,50,.35))}
+  #opening .cat{width:min(44vw,34dvh,200px);animation:pop 1s cubic-bezier(.2,1.6,.4,1) both,bob 2.2s ease-in-out 1s infinite;filter:drop-shadow(0 14px 22px rgba(0,40,50,.35))}
   @keyframes pop{from{transform:scale(.4) translateY(40px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
   .openTitle{font-weight:1000;font-style:italic;color:#fff;font-size:clamp(40px,11vw,72px);line-height:.95;
@@ -125,15 +125,16 @@
   @keyframes chipPop{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
   .iconBtn{pointer-events:auto;width:38px;height:38px;border-radius:50%;background:rgba(6,55,65,.62);color:#fff;font-size:16px;font-weight:1000;flex:none}
   .iconBtn:active{transform:scale(.92)}
-  #hudSpacer{flex:1}
+  #hudSpacer{flex:1;min-width:2px}
   #progressWrap{margin:7px auto 0;width:min(520px,80vw);height:11px;border-radius:999px;background:rgba(6,55,65,.42);position:relative;}
   #progressFill{position:absolute;left:2.5px;top:2.5px;bottom:2.5px;border-radius:999px;background:linear-gradient(90deg,#2ec4b6,#ffd23f);width:0%}
   .pTick{position:absolute;top:2px;bottom:2px;width:2px;background:rgba(255,255,255,.7);border-radius:2px;transform:translateX(-50%)}
   .pDot{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;border:2px solid #fff;transform:translate(-50%,-50%);box-shadow:0 2px 5px rgba(0,0,0,.35);z-index:2}
   #progressWrap .flag{position:absolute;right:-3px;top:-8px;font-size:13px;z-index:3}
   /* rival gaps: one tiny row at the top, never over the controls */
-  #gapRow{display:flex;gap:3px;justify-content:center;margin-top:6px;flex-wrap:nowrap;max-width:100vw}
-  .gapChip{color:#fff;font-weight:1000;font-size:9px;letter-spacing:0;padding:2px 5px;border-radius:999px;
+  #gapRow{display:flex;gap:3px;justify-content:center;margin:6px auto 0;flex-wrap:nowrap;width:100%;max-width:min(560px,100%)}
+  .gapChip{flex:1 1 0;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;
+    color:#fff;font-weight:1000;font-size:9.5px;letter-spacing:0;padding:2px 3px;border-radius:999px;
     border:1.5px solid rgba(255,255,255,.85);box-shadow:0 3px 9px rgba(0,40,50,.35);white-space:nowrap;line-height:1.25}
   #distTxt{display:none;text-align:center;color:#fff;font-weight:900;font-size:11px;margin-top:4px;text-shadow:0 1px 5px rgba(0,40,50,.8)}
   #effects{display:flex;gap:5px;justify-content:center;margin-top:5px}
@@ -181,7 +182,7 @@
 
   /* ---------- Overlays ---------- */
   .overlay{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,40,50,.45);}
-  .panel{animation:panelPop .45s cubic-bezier(.2,1.5,.4,1) both;background:rgba(255,255,255,.95);border-radius:26px;padding:24px 26px;text-align:center;width:min(410px,100%);box-shadow:0 24px 60px rgba(0,30,40,.45)}
+  .panel{max-height:94dvh;overflow-y:auto;animation:panelPop .45s cubic-bezier(.2,1.5,.4,1) both;background:rgba(255,255,255,.95);border-radius:26px;padding:24px 26px;text-align:center;width:min(410px,100%);box-shadow:0 24px 60px rgba(0,30,40,.45)}
   .panel h2{margin:0 0 4px;font-size:32px;font-weight:1000;font-style:italic;color:#0b6e7d}
   .panel .sub{color:#4a6b70;font-weight:800;margin:0 0 12px}
   .stats{display:flex;gap:10px;justify-content:center;margin:12px 0 16px}
@@ -223,17 +224,28 @@
     #hud{padding-left:8px;padding-right:8px}#hudRow{gap:4px}
     .chip{font-size:12.5px;padding:5px 9px}.chip small{font-size:8.5px}
     #posChip{font-size:15px;padding:5px 11px}.iconBtn{width:34px;height:34px;font-size:14px}
-    .gapChip{font-size:10px;padding:2px 7px}
+    .gapChip{font-size:9.5px;padding:2px 2px}
     #minimap{top:104px;width:40px;height:140px}
     .track .tname{font-size:11px}
   }
+  @media (max-width:430px){
+    .chip{font-size:11.5px;padding:4px 7px}#posChip{font-size:13.5px;padding:4px 9px}
+    .iconBtn{width:31px;height:31px;font-size:13px}
+    #progressWrap{width:min(520px,86vw)}
+  }
+  @media (max-width:360px){#weatherChip{display:none!important}.gapChip{font-size:8.5px}}
   @media (max-height:520px){ /* landscape phones */
     .title{font-size:34px}.tagline{display:none}.spacer{flex:0;height:4px}
     #mapLabel{display:none}
     #tracks{grid-template-columns:repeat(6,1fr);width:min(860px,100%);gap:6px}
     .track{padding:4px}.track .prev{height:18px;font-size:13px;margin-bottom:2px}
     .track .tname{font-size:10.5px;min-height:22px}.track .tdesc{display:none}.track .tbest{min-height:11px;font-size:9.5px}
-    #playBtn{margin-top:8px;padding:10px 48px;font-size:22px}.howto{display:none}
+    #playBtn{margin-top:7px;padding:9px 44px;font-size:21px}.howto{display:none}
+    #onlineBtn{margin-top:7px;padding:7px 26px;font-size:14.5px}
+    .chip{font-size:12px;padding:4px 8px}#posChip{font-size:14px;padding:4px 10px}
+    .iconBtn{width:32px;height:32px;font-size:13px}
+    #gapRow{margin-top:4px}.gapChip{font-size:9px}
+    #progressWrap{margin-top:5px}
     .ctlBtn{width:62px;height:62px}.ctlBtn .ico{font-size:24px}
     #joyBase{width:92px;height:92px}#joyKnob{width:42px;height:42px}
     #gasBtn{width:76px;height:76px;bottom:calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -718,7 +730,7 @@ function selectTrack(i){
 function trackReady(){return !!(renderer&&builtTrackIdx===trackIdx&&warmedTrackIdx===trackIdx);}
 function startPrebuild(){
   if(trackReady())return;
-  if(buildJob&&buildJob.track===trackIdx)return;
+  if(buildJob&&buildJob.track===trackIdx){kickPump();return;}
   buildJob={track:trackIdx,iter:buildJobSteps(trackIdx),steps:0,
     total:(renderer?46:116)+Math.round(TRACKS[trackIdx].len/55)};
   kickPump();
@@ -786,7 +798,7 @@ function startRace(opts){
   $("gasBtn").classList.add("hidden");$("minimap").classList.add("hidden");
   $("countdown").classList.add("hidden");
   $("prepOverlay").classList.remove("hidden");
-  startPrebuild();
+  startPrebuild();kickPump();pumpBuildJob();
 }
 function beginCountdown(opts){
   opts=opts||{};
@@ -3884,19 +3896,12 @@ function buildBanners3D(onlyIdx){
 }
 function bannerCount(){return Math.floor((TRACKS[trackIdx].len-1)/500)+2;}
 
-/* ---- new trap visuals: oil, net, croc, sandbar, current, coconut,
+/* ---- trap visuals: oil, net, croc, sandbar, current, coconut,
    jellyfish, seagull, waterwheel, ice, fog bank, pillar, falls, shark.
-   Every trap carries a floating warning sign so it can be dodged. ---- */
-var TRAP_SIGNS={oil:"⚠ OIL",net:"⚠ NET",croc:"⚠ CROC",sandbar:"⚠ SHALLOW",
-  current:"⚠ CURRENT",coconut:"⚠ COCONUT",jelly:"⚠ JELLY",gull:"⚠ GULL",
-  wheel:"⚠ WHEEL",ice:"⚠ ICE",fogbank:"⚠ FOG",pillar:"⚠ PILLAR",
-  falls:"⚠ FALLS",shark:"⚠ SHARK",bambooTrap:"⚠ FISH TRAP",moored:"⚠ BOAT",
-  gateJet:"⚠ GATE JET",craneHook:"⚠ CRANE",ferryWake:"⚠ WAKE",
-  mud:"⚠ MUD",crab:"⚠ CRAB",rapids:"⚠ RAPIDS",log:"⚠ LOG",rock:"⚠ ROCK",
-  barrel:"⚠ BARREL",crate:"⚠ CRATE",coral:"⚠ CORAL",whirl:"⚠ WHIRLPOOL"};
-/* Warning footprint per trap [radiusX, radiusZ] in metres: the red
-   ring + corner buoys drawn around EVERY trap, sized to its real
-   collision zone so the danger area reads from far away. */
+   No warning signs/rings: the trap itself is big and distinct-coloured
+   so the spot reads clearly on its own. ---- */
+/* Footprint per trap [radiusX, radiusZ] in metres, sized to its real
+   collision zone; used for the soft contact shadow under the trap. */
 var TRAP_WARN={oil:[6.2,8.6],ice:[6.2,8.6],sandbar:[7.6,10.6],net:[6.6,3.2],
   current:[7,8],falls:[7,8],coconut:[3.4,3.4],jelly:[3.2,3.2],gull:[4.2,4.2],
   wheel:[4.6,4.6],fogbank:[10.5,7.5],pillar:[3.6,3.6],croc:[3.8,5.8],
@@ -3904,30 +3909,6 @@ var TRAP_WARN={oil:[6.2,8.6],ice:[6.2,8.6],sandbar:[7.6,10.6],net:[6.6,3.2],
   ferryWake:[7.6,10],craneHook:[4.2,4.2],mud:[7.2,9.6],crab:[4.4,4.4],
   rapids:[7.2,11],log:[5.8,3.2],rock:[3.8,3.8],barrel:[2.8,2.8],
   crate:[3.2,3.2],coral:[3.8,3.2],whirl:[5.8,5.8]};
-var WARN_RING_GEO=null,WARN_RING_MAT=null;
-function addTrapWarning(o,g){
-  if(!WARN_RING_GEO){
-    WARN_RING_GEO=new THREE.RingGeometry(.83,1,40);
-    WARN_RING_GEO.userData.shared=true;
-    WARN_RING_MAT=new THREE.MeshBasicMaterial({color:"#ff3b30",
-      transparent:true,opacity:.88,depthWrite:false,side:THREE.DoubleSide});}
-  var rad=TRAP_WARN[o.type]||[4,4],rx=rad[0],rz=rad[1];
-  var kit=new THREE.Group();
-  var ring=new THREE.Mesh(WARN_RING_GEO,WARN_RING_MAT);
-  ring.rotation.x=-Math.PI/2;ring.scale.set(rx,rz,1);
-  ring.position.y=.42;ring.renderOrder=3;kit.add(ring);
-  var buoys=[];
-  [[-.8,-.8],[.8,-.8],[-.8,.8],[.8,.8]].forEach(function(cn){
-    var b=new THREE.Mesh(GEO.buoy,MAT.roof);
-    b.position.set(cn[0]*rx,.1,cn[1]*rz);
-    b.scale.setScalar(1.05);b.castShadow=true;kit.add(b);
-    buoys.push({m:b,bx:cn[0]*rx,bz:cn[1]*rz});});
-  kit.position.set(worldX3(o.dist,o.x),0,o.dist);
-  trackGroup.add(kit);
-  g.userData.warnKit={kit:kit,ring:ring,buoys:buoys,rx:rx,rz:rz,
-    wx:worldX3(o.dist,o.x)};
-}
-var signTexCache={};
 function textSign(text,bg,fg){
   var cv=document.createElement('canvas');cv.width=320;cv.height=72;
   var c=cv.getContext('2d');
@@ -3957,23 +3938,6 @@ function buildBranchSigns(){
       s3.position.set(worldX3(br.dist-22,0),4.6,br.dist-22);
       trackGroup.add(s3);transparentHide.push(s3);}
   });
-}
-function signSprite(type){
-  if(!signTexCache[type]){
-    var cv=document.createElement('canvas');cv.width=256;cv.height=72;
-    var c=cv.getContext('2d');
-    c.fillStyle="rgba(185,28,28,.94)";c.beginPath();
-    if(c.roundRect)c.roundRect(6,6,244,60,20);else c.rect(6,6,244,60);
-    c.fill();c.strokeStyle="#ffffff";c.lineWidth=6;c.stroke();
-    c.fillStyle="#ffffff";c.font="1000 34px 'Trebuchet MS',sans-serif";
-    c.textAlign="center";c.textBaseline="middle";
-    c.fillText(TRAP_SIGNS[type],128,39);
-    var tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
-    tex.userData.own=true;signTexCache[type]=tex;}
-  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:signTexCache[type],
-    transparent:true,depthWrite:false,fog:false}));
-  sp.material.userData.own=true;
-  sp.scale.set(6.6,1.86,1);sp.renderOrder=6;return sp;
 }
 function trapMat(color,rough,extra){
   var m=new THREE.MeshStandardMaterial(Object.assign(
@@ -4067,7 +4031,7 @@ function buildTrapMesh(o,g){
         ic[0],.75,ic[1],(hash(ic[0]*7)-.5)*.35,seed*4,(hash(ic[1]*5)-.5)*.35);});
   }else if(type==="sandbar"){
     /* raised sand char: wet dark rim, pale dry top well above the
-       waves, grass tufts and a warning flag — readable from far */
+       waves, grass tufts — readable from far */
     add(new THREE.SphereGeometry(1,18,11),trapMat("#c9a45c",.9),
       0,-.8,0,0,seed*3,0,7.5,1.05,10.7);
     add(new THREE.SphereGeometry(1,18,11),trapMat(TRACKS[trackIdx].sand,.95),
@@ -4077,8 +4041,6 @@ function buildTrapMesh(o,g){
     [[-2.4,-3.2],[1.8,-.6],[-.8,3.8]].forEach(function(gt){
       var tuft=add(GEO.bush,MAT.veg,gt[0],1.35,gt[1],0,seed*6+gt[0],0,.62,.5,.62);
       tuft.castShadow=true;});
-    add(new THREE.CylinderGeometry(.09,.11,3.6,6),trapMat("#6b4a2a",.9),0,3.1,-1.2);
-    add(new THREE.BoxGeometry(1.7,.85,.08),trapMat("#ff3b30",.6),.9,4.45,-1.2);
     var foam=add(GEO.foamRing,MAT.foamRing,0,.3,0,-Math.PI/2,0,0,7.9,11.2,1);
     foam.castShadow=false;foam.renderOrder=1;
   }else if(type==="net"){
@@ -4090,11 +4052,11 @@ function buildTrapMesh(o,g){
       0,-.55,0);
     net.material.userData.own=true;net.castShadow=false;
     for(var i=0;i<7;i++)
-      add(new THREE.SphereGeometry(.44,10,8),trapMat(i%2?"#ffffff":"#ff3b30",.55),
+      add(new THREE.SphereGeometry(.54,10,8),trapMat(i%2?"#ffffff":"#ff3b30",.55),
         -4.5+i*1.5,.85,0);
     [-5.3,5.3].forEach(function(xo){
-      add(new THREE.CylinderGeometry(.15,.18,4.4,7),MAT.woodTex,xo,1.1,0);
-      add(new THREE.BoxGeometry(1.15,.6,.08),trapMat("#ff3b30",.6),xo+(xo>0?.55:-.55),3.05,0);});
+      add(new THREE.CylinderGeometry(.17,.2,4.4,7),MAT.woodTex,xo,1.1,0);
+      add(new THREE.SphereGeometry(.42,10,8),trapMat("#ff8c1a",.55),xo,3.45,0);});
     g.rotation.y=(seed-.5)*.35;
   }else if(type==="current"||type==="falls"){
     var dir=seed>.5?1:-1;g.userData.dir=dir;
@@ -4120,10 +4082,8 @@ function buildTrapMesh(o,g){
       mist.scale.set(15,7,1);mist.position.set(side*8.5,1.6,0);g.add(mist);
     }
   }else if(type==="coconut"){
-    var warn=add(new THREE.RingGeometry(1.5,2.15,24),
-      trapMat("#ff4757",.5,{transparent:true,opacity:.75,emissive:"#8a1420",
-      emissiveIntensity:.7}),0,.4,0,-Math.PI/2,0,0);
-    warn.castShadow=false;warn.renderOrder=2;g.userData.warn=warn;
+    var nutShadow=add(GEO.aoDisc,MAT.aoDisc,0,.34,0,-Math.PI/2,0,0,1.7,1.7,1);
+    nutShadow.castShadow=false;nutShadow.renderOrder=1;g.userData.warn=nutShadow;
     var nut=add(new THREE.SphereGeometry(.52,11,9),trapMat("#6b4423",.9),0,8,0,0,0,0,1,.92,1);
     add(new THREE.SphereGeometry(.2,8,6),trapMat("#3d2812",.9),0,8.42,0);
     g.userData.nut=nut;
@@ -4204,10 +4164,6 @@ function buildTrapMesh(o,g){
   }else if(type==="shark"){
     var shark=buildSharkMesh();shark.position.y=-.85;g.add(shark);
     g.userData.shark=shark;
-    var warn2=add(new THREE.RingGeometry(3.2,3.85,30),
-      trapMat("#ff4757",.5,{transparent:true,opacity:.55,emissive:"#8a1420",
-      emissiveIntensity:.6}),0,.4,0,-Math.PI/2,0,0);
-    warn2.castShadow=false;warn2.renderOrder=2;g.userData.warn=warn2;
   }else if(type==="bambooTrap"){
     for(var bi=0;bi<11;bi++){var ba=bi/11*6.283;
       add(new THREE.CylinderGeometry(.07,.1,3.6,5),trapMat(bi%2?"#57b84c":"#8a9a4a",.9),
@@ -4248,10 +4204,8 @@ function buildTrapMesh(o,g){
       trapMat(["#e8542f","#2ec4b6","#ffd23f"][Math.floor(seed*9)%3],.75));
     load.position.y=-9.6;load.castShadow=true;swing.add(load);
     g.userData.swing=swing;
-    var warn3=add(new THREE.RingGeometry(2.7,3.3,26),
-      trapMat("#ff4757",.5,{transparent:true,opacity:.6,emissive:"#8a1420",
-      emissiveIntensity:.6}),0,.4,0,-Math.PI/2,0,0);
-    warn3.castShadow=false;warn3.renderOrder=2;g.userData.warn=warn3;
+    var loadShadow=add(GEO.aoDisc,MAT.aoDisc,0,.34,0,-Math.PI/2,0,0,3.1,2.2,1);
+    loadShadow.castShadow=false;loadShadow.renderOrder=1;g.userData.warn=loadShadow;
   }else if(type==="mud"){
     /* raised mud mound (like the sand char, but dark and sticky):
        wet sheen at the waterline, stepped brown top above the waves,
@@ -4264,8 +4218,6 @@ function buildTrapMesh(o,g){
     [[-2.8,2.6],[2.6,-3.4],[.4,4.6]].forEach(function(rd){
       add(new THREE.CylinderGeometry(.06,.09,3.2,5),trapMat("#57b84c",.9),
         rd[0],2.6,rd[1],.22,0,.18);});
-    add(new THREE.CylinderGeometry(.09,.11,3.4,6),trapMat("#6b4a2a",.9),-.6,2.6,.6);
-    add(new THREE.BoxGeometry(1.6,.8,.08),trapMat("#ff3b30",.6),.25,3.9,.6);
     var bubbles=[];
     for(var mbi=0;mbi<6;mbi++){
       var bub=add(new THREE.SphereGeometry(.36+hash(mbi*7+seed)*.32,9,7),
@@ -4301,10 +4253,6 @@ function buildTrapMesh(o,g){
       claws.push(claw);});
     crab.position.y=.1;
     g.userData.crab=crab;g.userData.claws=claws;
-    var warn4=add(new THREE.RingGeometry(3.0,3.6,28),
-      trapMat("#ff4757",.5,{transparent:true,opacity:.55,emissive:"#8a1420",
-      emissiveIntensity:.6}),0,.4,0,-Math.PI/2,0,0);
-    warn4.castShadow=false;warn4.renderOrder=2;g.userData.warn=warn4;
   }else if(type==="rapids"){
     var rdir2=seed>.5?1:-1;g.userData.dir=rdir2;
     disc(5.8,trapMat("#dff6ff",.3,{transparent:true,opacity:.65}),.32,1,1.9);
@@ -4327,17 +4275,8 @@ function animateTraps(now,focus,decorTick){
   obstacleMeshes.forEach(function(g){
     var o=g.userData.o,od=Math.abs(o.dist-focus);
     g.visible=od<340; /* beyond fog-readable range: skip draw entirely */
-    var wk=g.userData.warnKit;
-    if(wk)wk.kit.visible=g.visible;
     if(od>260||(od>130&&!decorTick))return; /* far traps animate at decor rate */
     var type=o.type,ph;
-    if(g.userData.sign)g.userData.sign.position.y=5.4+Math.sin(now*2.6+o.seed*9)*.22;
-    if(wk){ /* warning ring pulses gently; corner buoys ride the waves */
-      var wp2=1+Math.sin(now*3.2+o.seed*9)*.045;
-      wk.ring.scale.set(wk.rx*wp2,wk.rz*wp2,1);
-      wk.ring.position.y=.42+waveHAt(wk.wx,o.dist,now)*.8;
-      wk.buoys.forEach(function(b){
-        b.m.position.y=.1+waveHAt(wk.wx+b.bx,o.dist+b.bz,now)*.92;});}
     if(type==="whirl"){if(g.userData.spin)g.userData.spin.rotation.z=now*2.4+o.seed*9;return;}
     if(type==="barrel"||type==="crate"||type==="log"||type==="rock"||type==="coral"){
       /* floating traps ride the same wave field as the boats */
@@ -4351,8 +4290,7 @@ function animateTraps(now,focus,decorTick){
     if(type==="craneHook"&&g.userData.swing){
       var cph=trapPhase(o,3.6);
       g.userData.swing.rotation.z=Math.sin((cph/3.6)*6.283)*.62;
-      if(g.userData.warn)g.userData.warn.material.opacity=
-        (cph>=1.45&&cph<2.35)?.95:.45;}
+}
     else if((type==="gateJet"||type==="ferryWake")&&g.userData.chevs){
       var dir4=g.userData.dir||1;
       g.userData.chevs.forEach(function(ch,ci){
@@ -4374,10 +4312,6 @@ function animateTraps(now,focus,decorTick){
       (g.userData.claws||[]).forEach(function(claw,ci){
         claw.rotation.x=snap;claw.rotation.z=(ci===0?-1:1)*snap*.35;});
       if(g.userData.crab)g.userData.crab.position.y=.1+Math.sin(now*2.4+o.seed*8)*.08;
-      if(g.userData.warn){
-        var cws=1+Math.sin(now*6)*.12+(ph>1.8?.3:0);
-        g.userData.warn.scale.set(cws,cws,1);
-        g.userData.warn.material.opacity=ph>1.8?.95:.5;}
     }else if(type==="mud"){
       (g.userData.bubbles||[]).forEach(function(bub,bi){
         var bp=1+Math.sin(now*2.2+bi*1.7+o.seed*9)*.35;
@@ -4401,10 +4335,9 @@ function animateTraps(now,focus,decorTick){
       if(ph<.45){var f=ph/.45;nut.position.y=lerp(8.6,.45,f*f);}
       else nut.position.y=8.6;
       nut.rotation.x=now*3;
-      if(g.userData.warn){
-        var ws=1+Math.sin(now*7)*.16+(ph>2.1?.35:0);
-        g.userData.warn.scale.set(ws,ws,1);
-        g.userData.warn.material.opacity=ph>2.1?.95:.55;}
+      if(g.userData.warn){ /* nut shadow shrinks as the nut drops */
+        var ws=ph<.45?lerp(1.7,.75,ph/.45):1.7;
+        g.userData.warn.scale.set(ws,ws,1);}
       if(ph>=.45&&ph<.62&&g.userData.splashed!==Math.floor((raceTime+o.seed*7)/2.8)){
         g.userData.splashed=Math.floor((raceTime+o.seed*7)/2.8);
         splashAt(o.dist,o.x,13);}
@@ -4471,10 +4404,6 @@ function animateTraps(now,focus,decorTick){
         shark.rotation.x=0;}
       if(shark.userData.tail)
         shark.userData.tail.rotation.y=Math.sin(now*(ph>=2.8&&ph<3.7?13:6.5)+o.seed*9)*.42;
-      if(g.userData.warn){
-        var wp=ph<2.8?1+Math.sin(now*5.5)*.13:1.25;
-        g.userData.warn.scale.set(wp,wp,1);
-        g.userData.warn.material.opacity=ph<2.8?.55:.25;}
     }
   });
 }
@@ -4552,16 +4481,9 @@ function buildObstacles3D(from,to){
     var arad=TRAP_WARN[o.type]||[4,4];
     ao.scale.set(arad[0]*.92,arad[1]*.92,1);ao.position.y=.16;
     ao.renderOrder=1;g.add(ao);
-    /* big red warning sign directly above the trap, on the near side
-       so it is never hidden behind the trap itself */
-    if(TRAP_SIGNS[o.type]){
-      var sign=signSprite(o.type);
-      sign.position.set(0,5.4,-2.6);
-      g.add(sign);g.userData.sign=sign;}
     g.position.set(x,0,o.dist);
     g.userData.o=o;
-    trackGroup.add(g);obstacleMeshes.push(g);
-    addTrapWarning(o,g);});
+    trackGroup.add(g);obstacleMeshes.push(g);});
 }
 var PICK_GEO={};
 function buildPickupGeos(){
