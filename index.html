@@ -41,13 +41,18 @@
   .spacer{flex:0 1 10px;min-height:4px}
   #mapLabel{align-self:center;background:rgba(6,55,65,.72);color:#fff;font-weight:1000;font-size:12px;letter-spacing:.12em;
     padding:5px 14px;border-radius:999px;margin-bottom:7px}
-  #tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:min(720px,100%);flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start;padding:2px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
-  /* cheapest possible cards: solid fill, no shadow/blur/alpha blend,
-     transform-only press feedback — the grid scrolls on the
-     compositor alone, nothing repaints per frame */
+  /* own composited layer + momentum: scrolling never repaints the
+     title/buttons/backdrop behind the grid */
+  #tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:min(720px,100%);flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start;padding:2px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
+    transform:translateZ(0);will-change:scroll-position;overflow-anchor:none;scroll-behavior:auto}
+  /* cheapest possible cards: solid fill, no shadow/blur/alpha blend.
+     Off-screen cards skip rendering entirely (content-visibility);
+     press feedback is transform-only and JS-delayed (.pressed) so a
+     scroll gesture never starts a scale animation mid-drag */
   .track{padding:6px 6px 7px;border-radius:14px;text-align:center;color:#0d3b42;min-width:0;
-    background:#fff;border:3px solid #d7ecee;transition:transform .12s}
-  .track:active{transform:scale(.96)}
+    background:#fff;border:3px solid #d7ecee;transition:transform .12s;
+    content-visibility:auto;contain-intrinsic-width:auto none;contain-intrinsic-height:auto 102px}
+  .track.pressed{transform:scale(.96)}
   .track.sel{border-color:#ffb703;background:#fff8e1}
   .track .prev{height:30px;padding:0;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;
     margin-bottom:4px;overflow:hidden}
@@ -57,10 +62,15 @@
      while the menu is open. Desktop keeps the animated river. */
   @media (pointer:coarse),(max-width:760px){
     body.menu-open #game{visibility:hidden}
-    body.menu-open #menu{background:
-      radial-gradient(90% 46% at 82% -6%,rgba(255,236,170,.85),rgba(255,236,170,0) 55%),
-      radial-gradient(120% 60% at 50% 112%,rgba(46,196,182,.55),rgba(46,196,182,0) 60%),
-      linear-gradient(180deg,#63c8ec 0%,#1aa6b7 52%,#0b6e7d 100%)}
+    /* one flat gradient, no big-blur shadows, no scrollbar thumb:
+       nothing expensive repaints while the grid moves */
+    body.menu-open #menu{background:linear-gradient(180deg,#63c8ec 0%,#1aa6b7 52%,#0b6e7d 100%)}
+    .title{text-shadow:0 3px 0 #e8542f,0 6px 0 rgba(0,60,70,.35)}
+    .tagline{text-shadow:0 1px 3px rgba(0,50,60,.65)}
+    #playBtn{box-shadow:0 8px 0 #c1440e,0 10px 18px rgba(0,40,50,.35)}
+    #onlineBtn{box-shadow:0 6px 0 #06685d,0 8px 16px rgba(0,40,50,.3)}
+    #tracks{scrollbar-width:none}
+    #tracks::-webkit-scrollbar{display:none}
     #menuMute{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,55,65,.72)}
   }
   .track .tname{font-weight:1000;font-size:12px;line-height:1.12;min-height:24px;display:flex;align-items:center;justify-content:center}
@@ -214,6 +224,7 @@
 
   @media (min-width:700px) and (min-height:521px){
     #tracks{width:min(880px,100%);gap:10px}
+    .track{contain-intrinsic-height:auto 118px}
     .track .prev{height:42px}.track .tname{font-size:13.5px}
     #joyBase{width:124px;height:124px}#joyKnob{width:54px;height:54px}
     #gasBtn{width:102px;height:102px;bottom:calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -238,7 +249,7 @@
     .title{font-size:34px}.tagline{display:none}.spacer{flex:0;height:4px}
     #mapLabel{display:none}
     #tracks{grid-template-columns:repeat(6,1fr);width:min(860px,100%);gap:6px}
-    .track{padding:4px}.track .prev{height:18px;font-size:13px;margin-bottom:2px}
+    .track{padding:4px;contain-intrinsic-height:auto 69px}.track .prev{height:18px;font-size:13px;margin-bottom:2px}
     .track .tname{font-size:10.5px;min-height:22px}.track .tdesc{display:none}.track .tbest{min-height:11px;font-size:9.5px}
     #playBtn{margin-top:7px;padding:9px 44px;font-size:21px}.howto{display:none}
     #onlineBtn{margin-top:7px;padding:7px 26px;font-size:14.5px}
@@ -501,6 +512,7 @@ var dragX=null,steerTarget=null,gasHeld=false,btnSteer=0,keySteer=0,keyGas=false
 var joySteer=0,joyGas=0,joyBrake=0;
 var gasLevelNow=0; /* 0..1, drives flame jet / bow lift / engine pitch */
 var lastScrollMs=-1e9,builtTrackIdx=-1,trackBuildTimer=null;
+var gridTouch=false,gridMoved=false,gridTouchX=0,gridTouchY=0; /* finger on the map grid */
 var buildJob=null,warmedTrackIdx=-1,pendingRace=null,pumpTimer=null;
 /* same query as the CSS: phones get a static menu, zero 3D rendering */
 var menuStaticMQ=null;
@@ -576,9 +588,12 @@ function startEngine(){
   engineOsc.connect(engineFilter);sub.connect(engineFilter);
   engineFilter.connect(engineGain);engineGain.connect(audioCtx.destination);
   engineOsc.start();sub.start();engineOsc._sub=sub;}
+var engineSilenced=false;
 function updateEngine(){
   if(!audioCtx||!engineOsc)return;
   var on=(state==="racing"||state==="countdown"||state==="finished")&&!muted;
+  if(!on&&engineSilenced)return; /* menu: no per-frame audio writes */
+  engineSilenced=!on;
   var sp=boats.length?boats[PLAYER].speed:0;
   var rev=(state==="countdown"&&(gasHeld||keyGas||joyGas>.3))?8:0;
   var f=50+(sp+rev)*6.4+gasLevelNow*26; /* GAS press = instant rev climb */
@@ -745,17 +760,21 @@ function kickPump(){
 }
 function scheduleIdleBuild(){
   clearTimeout(trackBuildTimer);
-  /* short debounce: let the card tap paint + rapid card taps settle,
-     then start slicing — never wait for a long idle pause */
+  /* short debounce after a plain card tap; after an actual scroll,
+     wait until the grid has fully settled (momentum included) */
+  var sinceScroll=performance.now()-lastScrollMs;
+  var wait=sinceScroll<380?Math.max(70,390-sinceScroll):70;
   trackBuildTimer=setTimeout(function(){
     if(state==="menu"||state==="opening")startPrebuild();
-  },70);}
+  },wait);}
 function pumpBuildJob(){
   if(!buildJob)return;
   if(state==="racing"||state==="countdown"||state==="finished"||state==="paused")return;
-  /* never fight the card-grid scroll: slices resume the moment it rests */
-  if(state==="menu"&&performance.now()-lastScrollMs<130)return;
-  var budget=state==="preparing"?15:5,start=performance.now();
+  /* never fight the card-grid scroll: no slice while a finger is on
+     the grid, and none until 350ms after the last scroll movement —
+     momentum included, so prebuild only runs once it has settled */
+  if(state==="menu"&&(gridTouch||performance.now()-lastScrollMs<350))return;
+  var budget=state==="preparing"?15:4,start=performance.now();
   try{
     while(performance.now()-start<budget){
       var r=buildJob.iter.next();buildJob.steps++;
@@ -1141,7 +1160,7 @@ function drawCardPreview(cv,t,i){
     [[.14,.3],[.88,.24]].forEach(function(m){
       c.fillStyle="#1c6631";c.beginPath();c.arc(W2*m[0],H2*m[1],13,0,6.283);c.fill();
       c.fillStyle="#2e9e4f";c.beginPath();c.arc(W2*m[0]-5,H2*m[1]-6,9,0,6.283);c.fill();});}
-  c.font="21px sans-serif";c.textAlign="center";
+  c.font=Math.round(21*H2/60)+"px sans-serif";c.textAlign="center";
   c.fillText(t.icon,W2*.5,H2*.62);
 }
 var cardEls=[];
@@ -1168,7 +1187,7 @@ function buildTrackCards(){
       '<div class="tbest"></div>';
     b._bestEl=b.querySelector(".tbest");
     b._bestEl.textContent=best[i]!=null?"⏱ "+fmtTime(best[i])+(starsBest[i]?" · ⭐"+starsBest[i]:""):"";
-    var cv=document.createElement("canvas");cv.width=232;cv.height=60;
+    var cv=document.createElement("canvas");cv.width=184;cv.height=48;
     drawCardPreview(cv,t,i);
     b.querySelector(".prev").appendChild(cv);
     b.addEventListener("click",function(){initAudio();
@@ -1177,12 +1196,47 @@ function buildTrackCards(){
   });
   $("playBtn").textContent="▶ PLAY";
 }
-/* Scroll handler does almost nothing: one timestamp write. The loop
-   reads it to freeze the desktop backdrop while scrolling and to
-   keep the idle map-build away from the gesture. */
-$("tracks").addEventListener("scroll",function(){
-  lastScrollMs=performance.now();
-},{passive:true});
+/* Scroll/touch handlers do almost nothing: timestamp + flags. The
+   loop and the prebuild pump read them to freeze the 3D backdrop and
+   keep map-building away until the grid settles. Press feedback is
+   delayed 110ms and cancelled by any movement, so starting a scroll
+   never animates the card under the finger. */
+var pressTimer=null,pressedEl=null;
+function clearPressed(){
+  if(pressTimer!=null){clearTimeout(pressTimer);pressTimer=null;}
+  if(pressedEl){pressedEl.classList.remove("pressed");pressedEl=null;}}
+(function(){
+  var grid=$("tracks");
+  grid.addEventListener("scroll",function(){
+    lastScrollMs=performance.now();clearPressed();
+  },{passive:true});
+  grid.addEventListener("pointerdown",function(e){
+    gridTouch=true;gridMoved=false;
+    gridTouchX=e.clientX;gridTouchY=e.clientY;
+    clearPressed();
+    var card=e.target&&e.target.closest?e.target.closest(".track"):null;
+    if(card)pressTimer=setTimeout(function(){
+      pressTimer=null;
+      if(gridTouch&&!gridMoved){pressedEl=card;card.classList.add("pressed");}
+    },110);
+  },{passive:true});
+  grid.addEventListener("pointermove",function(e){
+    if(!gridTouch)return;
+    if(Math.abs(e.clientY-gridTouchY)>8||Math.abs(e.clientX-gridTouchX)>8){
+      if(!gridMoved){gridMoved=true;clearPressed();}
+      lastScrollMs=performance.now();}
+  },{passive:true});
+  function gridUp(){
+    gridTouch=false;clearPressed();
+    if(gridMoved)lastScrollMs=performance.now(); /* settle from release */
+    gridMoved=false;}
+  grid.addEventListener("pointerup",gridUp,{passive:true});
+  grid.addEventListener("pointercancel",gridUp,{passive:true});
+  /* mouse has no implicit capture: releasing outside the grid must
+     still clear the flag, or prebuild/backdrop stay paused */
+  addEventListener("pointerup",function(){if(gridTouch)gridUp();},{passive:true});
+  addEventListener("pointercancel",function(){if(gridTouch)gridUp();},{passive:true});
+})();
 $("playBtn").addEventListener("click",function(){initAudio();sfx.click();startRace();});
 $("againBtn").addEventListener("click",function(){initAudio();sfx.click();
   if(NET.active)netBackToLobby();else startRace();});
@@ -5686,7 +5740,7 @@ function loop(nowMs){
   requestAnimationFrame(loop);
   var frameDt=Math.min(.1,(nowMs-lastT)/1000);lastT=nowMs;
   pumpBuildJob(); /* menu/lobby/preparing slices; no-op in a race */
-  if(state==="menu"&&(menuStatic()||nowMs-lastScrollMs<180)){
+  if(state==="menu"&&(menuStatic()||gridTouch||nowMs-lastScrollMs<260)){
     /* Phone menu: no sim, no 3D render at all — the grid scrolls on
        a static backdrop. Desktop: freeze only while scrolling.
        Either way every frame belongs to the scroll. */
