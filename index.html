@@ -468,8 +468,8 @@ var RACERS=[
  {name:"FOX",   kind:"fox",   hull:"#e8542f",hull2:"#b23a1c",trim:"#ffd23f",fur:"#f28c28",fur2:"#c96a14",lane:-0.70,skill:1.00},
  {name:"RABBIT",kind:"rabbit",hull:"#7b5ea7",hull2:"#553d80",trim:"#ffb6c9",fur:"#efeaf6",fur2:"#c9c0da",lane:-0.42,skill:0.97},
  {name:"YOU",   kind:"cat",   hull:"#1565d8",hull2:"#0d47a1",trim:"#ffd23f",fur:"#ffffff",fur2:"#d7e1e8",lane:-0.14,skill:1.00},
- {name:"PANDA", kind:"panda", hull:"#2f9e44",hull2:"#1f7030",trim:"#ffffff",fur:"#ffffff",fur2:"#cfd8dc",lane: 0.14,skill:1.03},
- {name:"TIGER", kind:"tiger", hull:"#f59e0b",hull2:"#b45309",trim:"#26303a",fur:"#f6a83b",fur2:"#d97c1e",lane: 0.42,skill:1.01},
+ {name:"PANDA", kind:"panda", hull:"#2f9e44",hull2:"#1f7030",trim:"#ffffff",fur:"#ffffff",fur2:"#cfd8dc",lane: 0.14,skill:1.04},
+ {name:"TIGER", kind:"tiger", hull:"#f59e0b",hull2:"#b45309",trim:"#26303a",fur:"#f6a83b",fur2:"#d97c1e",lane: 0.42,skill:1.02},
  {name:"DEER",  kind:"deer",  hull:"#e63946",hull2:"#a41623",trim:"#ffe5d4",fur:"#c98a5a",fur2:"#a96f42",lane: 0.70,skill:0.99}
 ];
 var START_DIST=[16,10,2,13,7,4]; /* staggered grid, player near the back */
@@ -696,7 +696,8 @@ function buildMini(){
 }
 function resetBoats(){
   boats=RACERS.map(function(r,i){return{def:r,idx:i,x:r.lane,vx:0,dist:START_DIST[i],speed:0,phase:hash(i*13)*6,
-    angle:0,tilt:0,tiltV:0,spin:0,steerSm:0,trapCool:0,trapDrag:0,finished:false,finishTime:0,wob:hash(i*17)*6.28,dot:null};});
+    angle:0,tilt:0,tiltV:0,spin:0,steerSm:0,trapCool:0,trapDrag:0,finished:false,finishTime:0,wob:hash(i*17)*6.28,
+    form:0.99+Math.random()*0.03,dot:null};}); /* per-race form: sometimes a rival is on fire */
   raceTime=0;playerFinishTime=0;starsGot=0;coinsGot=0;invuln=0;bankCool=0;shake=0;lastCheckpoint=0;fogBoost=0;
   gasHeld=false;btnSteer=0;keySteer=0;keyGas=false;joySteer=0;joyGas=0;joyBrake=0;gasLevelNow=0;bumpPairCool={};bumpTagT=0;
   fx.boost=0;fx.shield=0;fx.magnet=0;fx.propeller=0;fx.dolphin=0;fx.double=0;fx.ghost=0;fx.tailwind=0;fx.lucky=0;steerTarget=null;dragX=null;
@@ -1321,19 +1322,28 @@ function update(dt){
         break;}}
   }
 
-  /* --- rivals follow the winding channel, dodge, rubber-band gently --- */
+  /* --- rivals: strong but beatable. Cruise ~26.5 m/s (player flat-out
+     is 31.5), so clean full-GAS driving still wins, but one or two
+     trap hits hand the lead to PANDA/TIGER. Mild rubber-band only
+     keeps the pack in sight — it never decides the race. --- */
   for(var i=0;i<boats.length;i++){var b=boats[i];if(i===PLAYER)continue;
     if(NET.active&&netBoatStep(b,dt))continue; /* human / host-driven boat */
-    var rt=21.6*t.pace*b.def.skill+Math.sin(raceTime*.45+b.wob)*0.9;
+    var rt=(26.5+(t.pace-1)*7.5)*b.def.skill*(b.form||1)+Math.sin(raceTime*.45+b.wob)*0.7;
     var gap=b.dist-p.dist;
-    if(gap>70)rt-=1.7;else if(gap<-70)rt+=1.5;
+    if(gap>30)rt-=Math.min(2.2,(gap-30)*.012);
+    else if(gap<-30)rt+=Math.min(2.8,(-gap-30)*.014);
     if(b.finished)rt=6;
     if(b.trapDrag>0){b.trapDrag-=dt;rt=Math.min(rt,6);}
-    b.speed+=(rt-b.speed)*Math.min(1,dt*(b.trapDrag>0?2.6:.75));
-    var want=b.def.lane+Math.sin(b.dist*.008+b.wob)*.16+clamp(slopeAt(b.dist+34)*1.5,-.38,.38);
+    b.speed+=(rt-b.speed)*Math.min(1,dt*(b.trapDrag>0?2.6:1.1));
+    var want=b.def.lane+Math.sin(b.dist*.008+b.wob)*.14+clamp(slopeAt(b.dist+40)*1.6,-.4,.4);
+    /* hunt the good pickups ahead — better lines, real boosts */
+    for(var pu=0;pu<pickups.length;pu++){var pk2=pickups[pu];
+      if(pk2.dist<b.dist+8)continue;if(pk2.dist>b.dist+58)break;
+      if(!pk2.taken&&(pk2.kind==="boost"||pk2.kind==="jump"||pk2.kind==="propeller"||pk2.kind==="tailwind")){
+        want=pk2.x;break;}}
     for(var j=0;j<obstacles.length;j++){var o=obstacles[j];
-      if(o.dist>b.dist+5&&o.dist<b.dist+46&&Math.abs(o.x-b.x)<.36){want=o.x+(o.x>0?-.58:.58);break;}
-      if(o.dist>b.dist+60)break;}
+      if(o.dist>b.dist+5&&o.dist<b.dist+64&&Math.abs(o.x-b.x)<.42){want=o.x+(o.x>0?-.62:.62);break;}
+      if(o.dist>b.dist+80)break;}
     for(var q=0;q<islands.length;q++){var is=islands[q];
       if(is.dist+is.len>b.dist&&is.dist<b.dist+52&&Math.abs(is.x-b.x)<is.w+.18){
         want=is.x+(b.x>=is.x?is.w+.42:-(is.w+.42));break;}}
@@ -1343,9 +1353,12 @@ function update(dt){
         brAI=branches[bai];break;}}
     if(brAI){
       var lanesAI=branchLanes(brAI);
-      var gamble=hash(b.idx*13.7+brAI.dist*.01)<(b.def.skill>=1?.68:.38);
+      var gamble=hash(b.idx*13.7+brAI.dist*.01)<(b.def.skill>=1?.78:.5);
       want=gamble?brAI.short*(brAI.three?.62:.5)
         :lanesAI[Math.floor(hash(b.idx*7.1+brAI.dist*.013)*lanesAI.length)%lanesAI.length];
+      /* shortcut current pushes rivals too, same as the player */
+      if(gamble&&b.dist>=brAI.dist&&Math.abs(b.x-want)<.3&&b.trapDrag<=0)
+        b.speed=Math.min(35,b.speed+dt*3.0);
     }
     want=clamp(want,-.9,.9);
     b.vx+=((want-b.x)*2.4-b.vx)*Math.min(1,dt*2.6);
@@ -1359,7 +1372,7 @@ function update(dt){
     else for(var tj=0;tj<obstacles.length;tj++){var to=obstacles[tj];
       if(to.dist<b.dist-8)continue;if(to.dist>b.dist+8)break;
       if(Math.abs(to.dist-b.dist)<6&&Math.abs(to.x-b.x)<.3&&trapActive(to)){
-        b.speed=Math.max(4.5,b.speed*.42);b.trapDrag=1.05;
+        b.speed=Math.max(4.5,b.speed*.42);b.trapDrag=0.9;
         b.vx+=(b.x>=to.x?1:-1)*.55;
         b.spin+=(to.x>b.x?-1:1)*.3;b.tiltV+=(to.x>b.x?-2.4:2.4);
         b.trapCool=2.6;splashAt(b.dist,b.x,16);break;}}
