@@ -1477,8 +1477,8 @@ function revertTentative(){
 })();
 /* PLAY fires on pointerdown itself; panel buttons fire on release
    without movement (their panels can scroll) — neither waits for click */
-fastTap($("playBtn"),function(){
-  if(tapGuarded())return;
+fastTap($("playBtn"),function(e){
+  if(e&&e.type==="click"&&e.detail!==0&&tapGuarded())return;
   if(!$("lobbyOverlay").classList.contains("hidden"))return;
   initAudio();sfx.click();startRace();},true);
 fastTap($("againBtn"),function(){armTapGuard();initAudio();sfx.click();
@@ -1491,7 +1491,9 @@ fastTap($("resumeBtn"),function(){armTapGuard();togglePause();});
 fastTap($("restartBtn"),function(){armTapGuard();sfx.click();if(!NET.active)startRace();});
 fastTap($("quitBtn"),function(){armTapGuard();sfx.click();
   if(NET.active)leaveOnline(true);toMenu();});
-fastTap($("pauseBtn"),function(){if(tapGuarded())return;togglePause();},true);
+fastTap($("pauseBtn"),function(e){
+  if(e&&e.type==="click"&&e.detail!==0&&tapGuarded())return;
+  togglePause();},true);
 function togglePause(){
   if(state==="preparing")return;
   if(NET.active){ /* the room keeps racing; this is just a menu */
@@ -6458,20 +6460,29 @@ function makeRoomCode(){
   for(var i=0;i<6;i++)code+=chars[Math.floor(Math.random()*chars.length)];
   return code;
 }
-function openLobby(){
-  initAudio();lobbyPrebuild();
+/* the lobby is shown explicitly on every online action, never
+   assumed: switching Create<->Join used to hide it (leaveOnline)
+   while the menu was already hidden, leaving a blank screen with
+   no buttons at all — taps did nothing */
+function showLobby(){
   $("menu").classList.add("hidden");
   $("lobbyOverlay").classList.remove("hidden");
+}
+function openLobby(){
+  initAudio();lobbyPrebuild();
+  showLobby();
   lobbyRefresh();
 }
 function createRoom(){
   /* tapping Create again must never wipe a live room: it just
      retries the connection if that is what is missing */
   if(NET.active&&NET.role==="host"&&NET.code){
+    showLobby();
     if(!NET.online){lobbyStatus("Reconnecting…");restartTransports();}
     else lobbyStatus("● Share code");
     lobbyRefresh();return;}
-  leaveOnline(false);
+  leaveOnline(false,true);
+  showLobby();
   NET.active=true;NET.role="host";NET.code=makeRoomCode();
   NET.name=cleanName($("nameInput").value);
   NET.mySeat=2;PLAYER=2;
@@ -6490,10 +6501,12 @@ function joinRoom(raw){
   var code=normCode(raw);
   if(code.length<6){lobbyStatus("Code?");$("joinInput").focus();return;}
   if(NET.active&&NET.role==="guest"&&NET.code===code){
+    showLobby();
     if(NET.mySeat<0){lobbyStatus("Reconnecting…");restartTransports();}
     else lobbyStatus("✅ Joined");
     lobbyRefresh();return;}
-  leaveOnline(false);
+  leaveOnline(false,true);
+  showLobby();
   NET.active=true;NET.role="guest";NET.code=code;
   NET.name=cleanName($("nameInput").value);
   NET.mySeat=-1;NET.seats=[null,null,null,null,null,null];
@@ -6504,7 +6517,7 @@ function joinRoom(raw){
   lobbyRefresh();
   startTransports();
 }
-function leaveOnline(sendBye){
+function leaveOnline(sendBye,keepLobby){
   if(!NET.active)return;
   if(sendBye)netSend({type:"bye"});
   try{if(NET.hostConn)NET.hostConn.close();}catch(e){}
@@ -6520,7 +6533,9 @@ function leaveOnline(sendBye){
   if(boats.length)boats.forEach(function(b){
     b.displayName=null;b.netHuman=false;b.netGhost=false;
     updateBoatLabel(b.idx);});
-  $("lobbyOverlay").classList.add("hidden");
+  /* internal Create/Join switch keeps the lobby on screen; only a
+     real Leave (followed by toMenu) hides it */
+  if(!keepLobby)$("lobbyOverlay").classList.add("hidden");
   lobbyRefresh();
 }
 function lobbyPrebuild(){
@@ -6592,7 +6607,7 @@ function lobbyRefresh(){
         tag.textContent=s?(!s.connected?"left":s.ready?"✅":
           seat===NET.mySeat?"YOU":s.host?"HOST":"…"):"";
         btn.appendChild(dot);btn.appendChild(who);btn.appendChild(tag);
-        fastTap(btn,function(){requestSeat(seat);});
+        fastTap(btn,function(){requestSeat(seat);},true);
         list.appendChild(btn);
       })(i2);
     }
@@ -6904,14 +6919,20 @@ setInterval(function(){
   if(NET.active&&(state==="racing"||state==="countdown"||state==="finished"))
     sendNetState();
 },85);
-/* lobby wiring */
-fastTap($("onlineBtn"),function(){
-  if(tapGuarded())return;
+/* lobby wiring: every lobby button fires on pointerdown itself
+   (immediate). The panel scrolls on phones, and a pointerup tap
+   inside a scrollable panel is eaten whenever the browser takes
+   the gesture over for scrolling (pointercancel) or the finger
+   rolls a few px — Create/Join then did nothing, tap after tap.
+   The tap guard only blocks a click-through from the previous
+   screen, never a fresh deliberate pointerdown. */
+fastTap($("onlineBtn"),function(e){
+  if(e&&e.type==="click"&&e.detail!==0&&tapGuarded())return;
   initAudio();sfx.click();openLobby();},true);
 fastTap($("createRoomBtn"),function(){
-  initAudio();sfx.click();createRoom();});
+  initAudio();sfx.click();createRoom();},true);
 fastTap($("joinRoomBtn"),function(){
-  initAudio();sfx.click();joinRoom($("joinInput").value);});
+  initAudio();sfx.click();joinRoom($("joinInput").value);},true);
 $("joinInput").addEventListener("keydown",function(e){
   if(e.key==="Enter")joinRoom($("joinInput").value);});
 $("nameInput").addEventListener("input",function(){
@@ -6927,7 +6948,7 @@ fastTap($("copyCodeBtn"),function(){
   function done(){lobbyStatus("📋 Copied");}
   if(navigator.clipboard&&navigator.clipboard.writeText)
     navigator.clipboard.writeText(code).then(done,function(){lobbyStatus(code);});
-  else lobbyStatus(code);});
+  else lobbyStatus(code);},true);
 fastTap($("shareInviteBtn"),function(){
   if(!NET.code)return;
   var url=inviteUrl();
@@ -6939,26 +6960,26 @@ fastTap($("shareInviteBtn"),function(){
     navigator.clipboard.writeText(text+" "+url).then(function(){
       lobbyStatus("🔗 Copied");},
       function(){lobbyStatus(url);});
-  }else lobbyStatus(url);});
+  }else lobbyStatus(url);},true);
 fastTap($("readyBtn"),function(){
   initAudio();sfx.click();
   if(NET.mySeat<0)return;
   var me=NET.seats[NET.mySeat];
   me.ready=!me.ready;
   if(NET.role==="host"){broadcastLobby();lobbyRefresh();}
-  else{netSend({type:"ready",ready:me.ready});lobbyRefresh();}});
+  else{netSend({type:"ready",ready:me.ready});lobbyRefresh();}},true);
 fastTap($("startOnlineBtn"),function(){
-  initAudio();sfx.click();hostStartOnline();});
+  armTapGuard();initAudio();sfx.click();hostStartOnline();},true);
 fastTap($("mapPrevBtn"),function(){
   if(NET.role!=="host")return;sfx.click();
   trackIdx=(trackIdx+TRACKS.length-1)%TRACKS.length;
-  broadcastLobby();lobbyRefresh();lobbyMapChanged();});
+  broadcastLobby();lobbyRefresh();lobbyMapChanged();},true);
 fastTap($("mapNextBtn"),function(){
   if(NET.role!=="host")return;sfx.click();
   trackIdx=(trackIdx+1)%TRACKS.length;
-  broadcastLobby();lobbyRefresh();lobbyMapChanged();});
+  broadcastLobby();lobbyRefresh();lobbyMapChanged();},true);
 fastTap($("leaveLobbyBtn"),function(){
-  armTapGuard();sfx.click();leaveOnline(true);toMenu();});
+  armTapGuard();sfx.click();leaveOnline(true);toMenu();},true);
 /* invite link: ?room=CODE auto-joins after the opening tap */
 var inviteCode="";
 try{
