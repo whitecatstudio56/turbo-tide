@@ -633,13 +633,15 @@ var OBS_FLAVOR={
   rTurag:["moored","barrel","net","crate","oil"]};
 function buildWorld(){
   var t=TRACKS[trackIdx];obstacles=[];pickups=[];islands=[];
-  var flavors=OBS_FLAVOR[t.decor],d=150;
+  /* Trap density: roughly HALF the old count (no paired second trap,
+     wider spacing, compressed difficulty curve) so traps are a fun
+     dodge every few seconds, never a frustrating wall. Hardest map
+     drops 52 -> 22 traps; nearest pair is still 119m+ apart. */
+  var flavors=OBS_FLAVOR[t.decor],d=185;
   while(d<t.len-90){
     var r=hash(d*3.7+trackIdx*91);
     obstacles.push({dist:d,x:(hash(d*1.3)-.5)*1.72,type:flavors[Math.floor(r*flavors.length)%flavors.length],hitDone:false,seed:hash(d*7.1),warned:false});
-    if(hash(d*5.3)<.34*t.obs)
-      obstacles.push({dist:d+13,x:(hash(d*2.9)-.5)*1.72,type:flavors[Math.floor(hash(d*4.1)*flavors.length)%flavors.length],hitDone:false,seed:hash(d*8.3),warned:false});
-    d+=(88+hash(d*6.7)*58)/t.obs;
+    d+=(150+hash(d*6.7)*65)/(.72+.38*t.obs);
   }
   d=110;var kinds=["star","coin","boost","star","shield","coin","magnet","jump",
     "star","propeller","coin","dolphin","anchor","star","splash","double","calm","coin",
@@ -2286,7 +2288,7 @@ function buildMaterials(){
     emissiveIntensity:2.2,roughness:.5,metalness:0});
   MAT.aoDisc=new THREE.MeshBasicMaterial({color:"#04140c",transparent:true,opacity:.24,
     depthWrite:false});
-  MAT.foamRing=new THREE.MeshBasicMaterial({color:"#eaf6ff",transparent:true,opacity:.17,
+  MAT.foamRing=new THREE.MeshBasicMaterial({color:"#eaf6ff",transparent:true,opacity:.3,
     depthWrite:false});
   MAT.gold=new THREE.MeshStandardMaterial({color:"#ffb703",emissive:"#8a5a00",
     emissiveIntensity:.35,roughness:.28,metalness:.85,envMapIntensity:1.2});
@@ -3890,7 +3892,41 @@ var TRAP_SIGNS={oil:"⚠ OIL",net:"⚠ NET",croc:"⚠ CROC",sandbar:"⚠ SHALLOW
   wheel:"⚠ WHEEL",ice:"⚠ ICE",fogbank:"⚠ FOG",pillar:"⚠ PILLAR",
   falls:"⚠ FALLS",shark:"⚠ SHARK",bambooTrap:"⚠ FISH TRAP",moored:"⚠ BOAT",
   gateJet:"⚠ GATE JET",craneHook:"⚠ CRANE",ferryWake:"⚠ WAKE",
-  mud:"⚠ MUD",crab:"⚠ CRAB",rapids:"⚠ RAPIDS"};
+  mud:"⚠ MUD",crab:"⚠ CRAB",rapids:"⚠ RAPIDS",log:"⚠ LOG",rock:"⚠ ROCK",
+  barrel:"⚠ BARREL",crate:"⚠ CRATE",coral:"⚠ CORAL",whirl:"⚠ WHIRLPOOL"};
+/* Warning footprint per trap [radiusX, radiusZ] in metres: the red
+   ring + corner buoys drawn around EVERY trap, sized to its real
+   collision zone so the danger area reads from far away. */
+var TRAP_WARN={oil:[6.2,8.6],ice:[6.2,8.6],sandbar:[7.6,10.6],net:[6.6,3.2],
+  current:[7,8],falls:[7,8],coconut:[3.4,3.4],jelly:[3.2,3.2],gull:[4.2,4.2],
+  wheel:[4.6,4.6],fogbank:[10.5,7.5],pillar:[3.6,3.6],croc:[3.8,5.8],
+  shark:[5.2,5.2],bambooTrap:[3.6,3.6],moored:[4.2,7.2],gateJet:[7.6,10],
+  ferryWake:[7.6,10],craneHook:[4.2,4.2],mud:[7.2,9.6],crab:[4.4,4.4],
+  rapids:[7.2,11],log:[5.8,3.2],rock:[3.8,3.8],barrel:[2.8,2.8],
+  crate:[3.2,3.2],coral:[3.8,3.2],whirl:[5.8,5.8]};
+var WARN_RING_GEO=null,WARN_RING_MAT=null;
+function addTrapWarning(o,g){
+  if(!WARN_RING_GEO){
+    WARN_RING_GEO=new THREE.RingGeometry(.83,1,40);
+    WARN_RING_GEO.userData.shared=true;
+    WARN_RING_MAT=new THREE.MeshBasicMaterial({color:"#ff3b30",
+      transparent:true,opacity:.88,depthWrite:false,side:THREE.DoubleSide});}
+  var rad=TRAP_WARN[o.type]||[4,4],rx=rad[0],rz=rad[1];
+  var kit=new THREE.Group();
+  var ring=new THREE.Mesh(WARN_RING_GEO,WARN_RING_MAT);
+  ring.rotation.x=-Math.PI/2;ring.scale.set(rx,rz,1);
+  ring.position.y=.42;ring.renderOrder=3;kit.add(ring);
+  var buoys=[];
+  [[-.8,-.8],[.8,-.8],[-.8,.8],[.8,.8]].forEach(function(cn){
+    var b=new THREE.Mesh(GEO.buoy,MAT.roof);
+    b.position.set(cn[0]*rx,.1,cn[1]*rz);
+    b.scale.setScalar(1.05);b.castShadow=true;kit.add(b);
+    buoys.push({m:b,bx:cn[0]*rx,bz:cn[1]*rz});});
+  kit.position.set(worldX3(o.dist,o.x),0,o.dist);
+  trackGroup.add(kit);
+  g.userData.warnKit={kit:kit,ring:ring,buoys:buoys,rx:rx,rz:rz,
+    wx:worldX3(o.dist,o.x)};
+}
 var signTexCache={};
 function textSign(text,bg,fg){
   var cv=document.createElement('canvas');cv.width=320;cv.height=72;
@@ -3926,10 +3962,10 @@ function signSprite(type){
   if(!signTexCache[type]){
     var cv=document.createElement('canvas');cv.width=256;cv.height=72;
     var c=cv.getContext('2d');
-    c.fillStyle="rgba(20,26,18,.88)";c.beginPath();
+    c.fillStyle="rgba(185,28,28,.94)";c.beginPath();
     if(c.roundRect)c.roundRect(6,6,244,60,20);else c.rect(6,6,244,60);
-    c.fill();c.strokeStyle="#ffd23f";c.lineWidth=5;c.stroke();
-    c.fillStyle="#ffd23f";c.font="1000 34px 'Trebuchet MS',sans-serif";
+    c.fill();c.strokeStyle="#ffffff";c.lineWidth=6;c.stroke();
+    c.fillStyle="#ffffff";c.font="1000 34px 'Trebuchet MS',sans-serif";
     c.textAlign="center";c.textBaseline="middle";
     c.fillText(TRAP_SIGNS[type],128,39);
     var tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
@@ -3937,7 +3973,7 @@ function signSprite(type){
   var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:signTexCache[type],
     transparent:true,depthWrite:false,fog:false}));
   sp.material.userData.own=true;
-  sp.scale.set(4.6,1.3,1);sp.renderOrder=6;return sp;
+  sp.scale.set(6.6,1.86,1);sp.renderOrder=6;return sp;
 }
 function trapMat(color,rough,extra){
   var m=new THREE.MeshStandardMaterial(Object.assign(
@@ -4015,42 +4051,58 @@ function buildTrapMesh(o,g){
     m.castShadow=false;m.renderOrder=1;return m;}
   if(type==="oil"){
     disc(5.2,trapMat("#12161d",.14,{metalness:.45,transparent:true,opacity:.9,
-      envMapIntensity:1.5}),.06,1,1.5);
+      envMapIntensity:1.5}),.36,1,1.5);
     var ring=add(new THREE.RingGeometry(3.4,4.3,30),
-      trapMat("#7b5ea7",.2,{transparent:true,opacity:.4,emissive:"#3a2a63",
-      emissiveIntensity:.6}),.08,0,0,-Math.PI/2,0,0,1,1.5,1);
+      trapMat("#b388ff",.2,{transparent:true,opacity:.7,emissive:"#3a2a63",
+      emissiveIntensity:.8}),.42,0,0,-Math.PI/2,0,0,1,1.5,1);
     ring.castShadow=false;ring.renderOrder=1;
     g.userData.spinSlow=ring;
   }else if(type==="ice"){
-    disc(5.4,trapMat("#cfeef8",.12,{transparent:true,opacity:.92,envMapIntensity:1.3}),
-      .07,1,1.45);
-    disc(3.6,trapMat("#ffffff",.25,{transparent:true,opacity:.5}),.09,1,1.3);
+    disc(5.4,trapMat("#cfeef8",.12,{transparent:true,opacity:.95,envMapIntensity:1.3}),
+      .38,1,1.45);
+    disc(3.6,trapMat("#ffffff",.25,{transparent:true,opacity:.65}),.44,1,1.3);
+    [[-2.6,-3.4,1.15],[2.4,-1.2,.85],[-1.4,2.6,1.35],[2.9,4.2,.95],[.2,.4,.7]].forEach(function(ic){
+      add(new THREE.ConeGeometry(ic[2],ic[2]*2.1,6),
+        trapMat("#eaf8ff",.18,{transparent:true,opacity:.95,envMapIntensity:1.2}),
+        ic[0],.75,ic[1],(hash(ic[0]*7)-.5)*.35,seed*4,(hash(ic[1]*5)-.5)*.35);});
   }else if(type==="sandbar"){
+    /* raised sand char: wet dark rim, pale dry top well above the
+       waves, grass tufts and a warning flag — readable from far */
+    add(new THREE.SphereGeometry(1,18,11),trapMat("#c9a45c",.9),
+      0,-.8,0,0,seed*3,0,7.5,1.05,10.7);
     add(new THREE.SphereGeometry(1,18,11),trapMat(TRACKS[trackIdx].sand,.95),
-      0,-.85,0,0,seed*3,0,6.4,1.35,9.5);
-    var foam=add(GEO.foamRing,MAT.foamRing,0,.08,0,-Math.PI/2,0,0,7.2,10.6,1);
+      0,-.55,0,0,seed*3,0,6.4,2.15,9.5);
+    add(new THREE.SphereGeometry(1,14,9),trapMat(TRACKS[trackIdx].sand,.95),
+      2.3,-.75,3.4,0,seed*5,0,3.4,1.6,4.8);
+    [[-2.4,-3.2],[1.8,-.6],[-.8,3.8]].forEach(function(gt){
+      var tuft=add(GEO.bush,MAT.veg,gt[0],1.35,gt[1],0,seed*6+gt[0],0,.62,.5,.62);
+      tuft.castShadow=true;});
+    add(new THREE.CylinderGeometry(.09,.11,3.6,6),trapMat("#6b4a2a",.9),0,3.1,-1.2);
+    add(new THREE.BoxGeometry(1.7,.85,.08),trapMat("#ff3b30",.6),.9,4.45,-1.2);
+    var foam=add(GEO.foamRing,MAT.foamRing,0,.3,0,-Math.PI/2,0,0,7.9,11.2,1);
     foam.castShadow=false;foam.renderOrder=1;
   }else if(type==="net"){
-    var rope=add(new THREE.CylinderGeometry(.07,.07,10.5,6),trapMat("#6b4a2a",.9),
-      0,.42,0,0,0,Math.PI/2);
+    var rope=add(new THREE.CylinderGeometry(.09,.09,10.5,6),trapMat("#6b4a2a",.9),
+      0,.78,0,0,0,Math.PI/2);
     rope.castShadow=false;
     var net=add(new THREE.PlaneGeometry(10.5,2.5,14,3),
       new THREE.MeshBasicMaterial({color:"#dcead8",wireframe:true,transparent:true,opacity:.6}),
       0,-.55,0);
     net.material.userData.own=true;net.castShadow=false;
     for(var i=0;i<7;i++)
-      add(new THREE.SphereGeometry(.3,9,7),trapMat(i%2?"#ffffff":"#f77f00",.6),
-        -4.5+i*1.5,.48,0);
+      add(new THREE.SphereGeometry(.44,10,8),trapMat(i%2?"#ffffff":"#ff3b30",.55),
+        -4.5+i*1.5,.85,0);
     [-5.3,5.3].forEach(function(xo){
-      add(new THREE.CylinderGeometry(.13,.16,3.4,7),MAT.woodTex,xo,.7,0);});
+      add(new THREE.CylinderGeometry(.15,.18,4.4,7),MAT.woodTex,xo,1.1,0);
+      add(new THREE.BoxGeometry(1.15,.6,.08),trapMat("#ff3b30",.6),xo+(xo>0?.55:-.55),3.05,0);});
     g.rotation.y=(seed-.5)*.35;
   }else if(type==="current"||type==="falls"){
     var dir=seed>.5?1:-1;g.userData.dir=dir;
     var chevs=[];
     for(var ci=0;ci<3;ci++){
       var ch=add(new THREE.ConeGeometry(1.15,2.6,4),
-        trapMat("#bff3ff",.3,{transparent:true,opacity:.75,emissive:"#2a7a9e",
-        emissiveIntensity:.5}),-dir*4+ci*dir*4,.1,(ci-1)*4.6,-Math.PI/2,0,dir>0?-Math.PI/2:Math.PI/2,1,1,.28);
+        trapMat("#bff3ff",.3,{transparent:true,opacity:.92,emissive:"#2a7a9e",
+        emissiveIntensity:.7}),-dir*4+ci*dir*4,.5,(ci-1)*4.6,-Math.PI/2,0,dir>0?-Math.PI/2:Math.PI/2,1,1,.28);
       ch.castShadow=false;ch.renderOrder=1;chevs.push(ch);}
     g.userData.chevs=chevs;
     if(type==="falls"){
@@ -4070,7 +4122,7 @@ function buildTrapMesh(o,g){
   }else if(type==="coconut"){
     var warn=add(new THREE.RingGeometry(1.5,2.15,24),
       trapMat("#ff4757",.5,{transparent:true,opacity:.75,emissive:"#8a1420",
-      emissiveIntensity:.7}),0,.09,0,-Math.PI/2,0,0);
+      emissiveIntensity:.7}),0,.4,0,-Math.PI/2,0,0);
     warn.castShadow=false;warn.renderOrder=2;g.userData.warn=warn;
     var nut=add(new THREE.SphereGeometry(.52,11,9),trapMat("#6b4423",.9),0,8,0,0,0,0,1,.92,1);
     add(new THREE.SphereGeometry(.2,8,6),trapMat("#3d2812",.9),0,8.42,0);
@@ -4080,7 +4132,7 @@ function buildTrapMesh(o,g){
   }else if(type==="jelly"){
     var dome=add(new THREE.SphereGeometry(1.45,16,11,0,Math.PI*2,0,Math.PI*.58),
       trapMat("#ff9ecb",.25,{transparent:true,opacity:.72,emissive:"#c94d84",
-      emissiveIntensity:.55,side:THREE.DoubleSide}),0,.15,0);
+      emissiveIntensity:.55,side:THREE.DoubleSide}),0,.55,0);
     dome.castShadow=false;
     var tents=[];
     for(var ti=0;ti<7;ti++){
@@ -4127,7 +4179,7 @@ function buildTrapMesh(o,g){
       spoke.rotation.x=pa+Math.PI/2;spoke.castShadow=true;wheel.add(spoke);}
     var axle=add(new THREE.CylinderGeometry(.22,.22,4.6,8),MAT.darkMetal,0,3.3,0,0,0,Math.PI/2);
     g.userData.wheel=wheel;
-    var foam2=add(GEO.foamRing,MAT.foamRing,0,.08,0,-Math.PI/2,0,0,3.4,4.4,1);
+    var foam2=add(GEO.foamRing,MAT.foamRing,0,.3,0,-Math.PI/2,0,0,3.4,4.4,1);
     foam2.castShadow=false;foam2.renderOrder=1;
   }else if(type==="fogbank"){
     for(var fi=0;fi<4;fi++){
@@ -4142,19 +4194,19 @@ function buildTrapMesh(o,g){
     add(new THREE.CylinderGeometry(1.78,1.78,1.0,13),trapMat("#ffd23f",.6),0,2.2,0);
     add(new THREE.CylinderGeometry(1.78,1.78,.55,13),trapMat("#1c2733",.6),0,3.05,0);
     add(new THREE.BoxGeometry(4.6,.8,3.4),trapMat("#6d7a86",.85),0,9.4,0);
-    var foam3=add(GEO.foamRing,MAT.foamRing,0,.08,0,-Math.PI/2,0,0,3.1,3.1,1);
+    var foam3=add(GEO.foamRing,MAT.foamRing,0,.3,0,-Math.PI/2,0,0,3.1,3.1,1);
     foam3.castShadow=false;foam3.renderOrder=1;
   }else if(type==="croc"){
-    var croc=buildCrocMesh();croc.position.y=.05;g.add(croc);
+    var croc=buildCrocMesh();croc.position.y=.42;g.add(croc);
     g.userData.croc=croc;
-    var ripple=add(GEO.foamRing,MAT.foamRing,0,.07,0,-Math.PI/2,0,0,3.6,5.6,1);
+    var ripple=add(GEO.foamRing,MAT.foamRing,0,.32,0,-Math.PI/2,0,0,3.6,5.6,1);
     ripple.castShadow=false;ripple.renderOrder=1;g.userData.ripple=ripple;
   }else if(type==="shark"){
     var shark=buildSharkMesh();shark.position.y=-.85;g.add(shark);
     g.userData.shark=shark;
     var warn2=add(new THREE.RingGeometry(3.2,3.85,30),
       trapMat("#ff4757",.5,{transparent:true,opacity:.55,emissive:"#8a1420",
-      emissiveIntensity:.6}),0,.08,0,-Math.PI/2,0,0);
+      emissiveIntensity:.6}),0,.4,0,-Math.PI/2,0,0);
     warn2.castShadow=false;warn2.renderOrder=2;g.userData.warn=warn2;
   }else if(type==="bambooTrap"){
     for(var bi=0;bi<11;bi++){var ba=bi/11*6.283;
@@ -4163,12 +4215,15 @@ function buildTrapMesh(o,g){
         Math.sin(ba)*.42,0,-Math.cos(ba)*.42);}
     add(new THREE.TorusGeometry(1.55,.09,6,18),trapMat("#6b4a2a",.9),0,2.15,0,Math.PI/2,0,0);
     add(new THREE.TorusGeometry(2.05,.09,6,18),trapMat("#6b4a2a",.9),0,.75,0,Math.PI/2,0,0);
-    var bf=add(GEO.foamRing,MAT.foamRing,0,.08,0,-Math.PI/2,0,0,3.1,3.1,1);
+    var floatRing=add(new THREE.TorusGeometry(2.15,.2,8,22),
+      trapMat("#ff7b00",.55),0,.62,0,Math.PI/2,0,0);
+    floatRing.castShadow=false;
+    var bf=add(GEO.foamRing,MAT.foamRing,0,.3,0,-Math.PI/2,0,0,3.1,3.1,1);
     bf.castShadow=false;bf.renderOrder=1;
   }else if(type==="moored"){
     var hull=add(GEO.nouka,MAT.animal,0,.1,0,0,(seed-.5)*1.1,0,1.5,1.5,1.5);
     hull.castShadow=true;
-    var mf=add(GEO.foamRing,MAT.foamRing,0,.08,0,-Math.PI/2,0,0,3.4,6.4,1);
+    var mf=add(GEO.foamRing,MAT.foamRing,0,.3,0,-Math.PI/2,0,0,3.4,6.4,1);
     mf.castShadow=false;mf.renderOrder=1;
   }else if(type==="gateJet"||type==="ferryWake"){
     var dir3=seed>.5?1:-1;g.userData.dir=dir3;
@@ -4176,11 +4231,11 @@ function buildTrapMesh(o,g){
     for(var gi=0;gi<4;gi++){
       var gch=add(new THREE.ConeGeometry(1.3,3.1,4),
         trapMat("#ffffff",.3,{transparent:true,opacity:.8,emissive:"#2a7a9e",
-        emissiveIntensity:.45}),-dir3*5+gi*dir3*3.4,.16,(gi-1.5)*3.6,
+        emissiveIntensity:.6}),-dir3*5+gi*dir3*3.4,.55,(gi-1.5)*3.6,
         -Math.PI/2,0,dir3>0?-Math.PI/2:Math.PI/2,1,1,.24);
       gch.castShadow=false;gch.renderOrder=1;chevs2.push(gch);}
     g.userData.chevs=chevs2;
-    var gf2=add(GEO.foamRing,MAT.foamRing,0,.09,0,-Math.PI/2,0,0,6.8,9.5,1);
+    var gf2=add(GEO.foamRing,MAT.foamRing,0,.32,0,-Math.PI/2,0,0,6.8,9.5,1);
     gf2.castShadow=false;gf2.renderOrder=1;g.userData.foamPulse=gf2;
   }else if(type==="craneHook"){
     var side3=o.x>0?1:-1;
@@ -4195,15 +4250,26 @@ function buildTrapMesh(o,g){
     g.userData.swing=swing;
     var warn3=add(new THREE.RingGeometry(2.7,3.3,26),
       trapMat("#ff4757",.5,{transparent:true,opacity:.6,emissive:"#8a1420",
-      emissiveIntensity:.6}),0,.09,0,-Math.PI/2,0,0);
+      emissiveIntensity:.6}),0,.4,0,-Math.PI/2,0,0);
     warn3.castShadow=false;warn3.renderOrder=2;g.userData.warn=warn3;
   }else if(type==="mud"){
-    disc(5.6,trapMat("#6b4a2a",.35,{transparent:true,opacity:.94}),.05,1,1.5);
-    disc(3.8,trapMat("#8a6a44",.4,{transparent:true,opacity:.8}),.07,1,1.4);
+    /* raised mud mound (like the sand char, but dark and sticky):
+       wet sheen at the waterline, stepped brown top above the waves,
+       bubbles and reeds on top so it reads as solid ground */
+    disc(6.2,trapMat("#4a3018",.25,{transparent:true,opacity:.6}),.3,1,1.45);
+    add(new THREE.SphereGeometry(1,18,11),trapMat("#4a2c14",.55),
+      0,-.8,0,0,seed*3,0,6.1,2.35,8.8);
+    add(new THREE.SphereGeometry(1,15,10),trapMat("#66401f",.5),
+      .6,-.15,-.8,0,seed*5,0,4.1,1.65,5.9);
+    [[-2.8,2.6],[2.6,-3.4],[.4,4.6]].forEach(function(rd){
+      add(new THREE.CylinderGeometry(.06,.09,3.2,5),trapMat("#57b84c",.9),
+        rd[0],2.6,rd[1],.22,0,.18);});
+    add(new THREE.CylinderGeometry(.09,.11,3.4,6),trapMat("#6b4a2a",.9),-.6,2.6,.6);
+    add(new THREE.BoxGeometry(1.6,.8,.08),trapMat("#ff3b30",.6),.25,3.9,.6);
     var bubbles=[];
     for(var mbi=0;mbi<6;mbi++){
-      var bub=add(new THREE.SphereGeometry(.32+hash(mbi*7+seed)*.3,9,7),
-        trapMat("#a9825a",.5),-3+hash(mbi*3+seed)*6,.12,-4+hash(mbi*5)*8);
+      var bub=add(new THREE.SphereGeometry(.36+hash(mbi*7+seed)*.32,9,7),
+        trapMat("#a9825a",.45),-3+hash(mbi*3+seed)*6,1.42,-4+hash(mbi*5)*8);
       bub.castShadow=false;bubbles.push(bub);}
     g.userData.bubbles=bubbles;
   }else if(type==="crab"){
@@ -4237,16 +4303,16 @@ function buildTrapMesh(o,g){
     g.userData.crab=crab;g.userData.claws=claws;
     var warn4=add(new THREE.RingGeometry(3.0,3.6,28),
       trapMat("#ff4757",.5,{transparent:true,opacity:.55,emissive:"#8a1420",
-      emissiveIntensity:.6}),0,.08,0,-Math.PI/2,0,0);
+      emissiveIntensity:.6}),0,.4,0,-Math.PI/2,0,0);
     warn4.castShadow=false;warn4.renderOrder=2;g.userData.warn=warn4;
   }else if(type==="rapids"){
     var rdir2=seed>.5?1:-1;g.userData.dir=rdir2;
-    disc(5.8,trapMat("#dff6ff",.3,{transparent:true,opacity:.5}),.05,1,1.9);
+    disc(5.8,trapMat("#dff6ff",.3,{transparent:true,opacity:.65}),.32,1,1.9);
     var rchevs=[];
     for(var ri2=0;ri2<4;ri2++){
       var rch=add(new THREE.ConeGeometry(1.25,3.0,4),
         trapMat("#ffffff",.3,{transparent:true,opacity:.85,emissive:"#35a8dc",
-        emissiveIntensity:.5}),(ri2%2?.9:-.9)*rdir2,.14,-7+ri2*4.6,
+        emissiveIntensity:.65}),(ri2%2?.9:-.9)*rdir2,.55,-7+ri2*4.6,
         Math.PI/2,0,0,1,1,.24);
       rch.castShadow=false;rch.renderOrder=1;rchevs.push(rch);}
     g.userData.rchevs=rchevs;
@@ -4254,11 +4320,6 @@ function buildTrapMesh(o,g){
       add(GEO.rock,MAT.rock,xo,.1,-3,0,seed*5,0,.75,.6,.75);
       add(GEO.rock,MAT.rock,xo*1.15,0,4.5,0,seed*9,0,.6,.5,.6);});
   }else return false;
-  /* floating warning sign toward the nearest bank */
-  var sign=signSprite(type);
-  var signLat=clamp(o.x+(o.x>0?.62:-.62),-.96,.96);
-  sign.position.set(worldX3(o.dist,signLat)-worldX3(o.dist,o.x),3.6,0);
-  g.add(sign);g.userData.sign=sign;
   return true;
 }
 /* trap animation, phase-locked to the collision timing in the sim */
@@ -4266,9 +4327,17 @@ function animateTraps(now,focus,decorTick){
   obstacleMeshes.forEach(function(g){
     var o=g.userData.o,od=Math.abs(o.dist-focus);
     g.visible=od<340; /* beyond fog-readable range: skip draw entirely */
+    var wk=g.userData.warnKit;
+    if(wk)wk.kit.visible=g.visible;
     if(od>260||(od>130&&!decorTick))return; /* far traps animate at decor rate */
     var type=o.type,ph;
-    if(g.userData.sign)g.userData.sign.position.y=3.6+Math.sin(now*2.6+o.seed*9)*.22;
+    if(g.userData.sign)g.userData.sign.position.y=5.4+Math.sin(now*2.6+o.seed*9)*.22;
+    if(wk){ /* warning ring pulses gently; corner buoys ride the waves */
+      var wp2=1+Math.sin(now*3.2+o.seed*9)*.045;
+      wk.ring.scale.set(wk.rx*wp2,wk.rz*wp2,1);
+      wk.ring.position.y=.42+waveHAt(wk.wx,o.dist,now)*.8;
+      wk.buoys.forEach(function(b){
+        b.m.position.y=.1+waveHAt(wk.wx+b.bx,o.dist+b.bz,now)*.92;});}
     if(type==="whirl"){if(g.userData.spin)g.userData.spin.rotation.z=now*2.4+o.seed*9;return;}
     if(type==="barrel"||type==="crate"||type==="log"||type==="rock"||type==="coral"){
       /* floating traps ride the same wave field as the boats */
@@ -4366,7 +4435,7 @@ function animateTraps(now,focus,decorTick){
         var jaw=croc.userData.jaw;
         jaw.rotation.x=ph<2.55?-.62*(0.4+0.6*Math.min(1,ph/2.55))
           :ph<2.72?lerp(-.62,.06,(ph-2.55)/.17):.06;
-        croc.position.y=.05+Math.sin(now*1.8+o.seed*8)*.09;
+        croc.position.y=.42+Math.sin(now*1.8+o.seed*8)*.09;
         croc.rotation.y=Math.sin(now*.6+o.seed*7)*.24;
         if(croc.userData.tail)croc.userData.tail.rotation.y=Math.sin(now*2.6+o.seed*9)*.3;}
       if(g.userData.ripple){
@@ -4445,42 +4514,54 @@ function buildObstacles3D(from,to){
         cap.position.set(xo,.25,0);g.add(cap);});
       var moss=new THREE.Mesh(GEO.bush,MAT.veg);
       moss.scale.setScalar(.55);moss.position.set(-1.6,1.15,0);g.add(moss);
+      [-2.6,2.6].forEach(function(xo){
+        var band=new THREE.Mesh(new THREE.CylinderGeometry(1.12,1.12,.55,11),
+          trapMat("#ff7b00",.6));
+        band.rotation.z=Math.PI/2;band.position.set(xo,.25,0);g.add(band);});
       g.rotation.y=(o.seed-.5)*.8;
     }else if(o.type==="rock"||o.type==="coral"){
       var m=new THREE.Mesh(o.type==="rock"?OBS_GEO.rock:OBS_GEO.coral,
         o.type==="rock"?MAT.rock:MAT.animal);
-      m.position.y=o.type==="rock"?.35:-.5;m.castShadow=true;m.receiveShadow=true;g.add(m);
+      m.position.y=o.type==="rock"?.6:-.12;m.scale.setScalar(o.type==="rock"?1.18:1.12);m.castShadow=true;m.receiveShadow=true;g.add(m);
       g.rotation.y=o.seed*6.28;
     }else if(o.type==="barrel"){
       var b=new THREE.Mesh(OBS_GEO.barrel,MAT.roof);
       b.position.y=.55;b.castShadow=true;g.add(b);
     }else if(o.type==="crate"){
       var cr=new THREE.Mesh(OBS_GEO.crate,MAT.woodTex);
-      cr.position.y=.7;cr.castShadow=true;g.add(cr);
+      cr.position.y=.85;cr.castShadow=true;g.add(cr);
+      var lid=new THREE.Mesh(new THREE.BoxGeometry(3.3,.35,3.3),trapMat("#ff3b30",.65));
+      lid.position.y=2.5;lid.castShadow=true;g.add(lid);
       g.rotation.y=(o.seed-.5)*.9;
     }else{ /* whirlpool */
       var wmat=new THREE.MeshBasicMaterial({map:TEX.spiral,transparent:true,
         opacity:.9,depthWrite:false});
       wmat.userData.own=true;
       var w=new THREE.Mesh(OBS_GEO.whirl,wmat);
-      w.rotation.x=-Math.PI/2;w.position.y=.08;w.renderOrder=2;g.add(w);
-      var hole=new THREE.Mesh(new THREE.CircleGeometry(1.15,18),
-        new THREE.MeshBasicMaterial({color:"#063c5a",transparent:true,opacity:.75,depthWrite:false}));
+      w.rotation.x=-Math.PI/2;w.position.y=.36;w.scale.setScalar(1.3);
+      w.renderOrder=2;g.add(w);
+      var hole=new THREE.Mesh(new THREE.CircleGeometry(1.5,18),
+        new THREE.MeshBasicMaterial({color:"#063c5a",transparent:true,opacity:.85,depthWrite:false}));
       hole.material.userData.own=true;
-      hole.rotation.x=-Math.PI/2;hole.position.y=.07;hole.renderOrder=1;g.add(hole);
+      hole.rotation.x=-Math.PI/2;hole.position.y=.34;hole.renderOrder=1;g.add(hole);
       g.userData.spin=w;
     }
-    /* contact AO + foam collar */
-    if(o.type!=="whirl"&&!TRAP_SIGNS[o.type]){
-      var ao=new THREE.Mesh(GEO.aoDisc,MAT.aoDisc);
-      ao.rotation.x=-Math.PI/2;ao.scale.set(3.6,3.6,1);ao.position.y=.05;
-      ao.renderOrder=1;g.add(ao);
-      var foam=new THREE.Mesh(GEO.foamRing,MAT.foamRing);
-      foam.rotation.x=-Math.PI/2;foam.scale.set(4.1,4.1,1);foam.position.y=.07;
-      foam.renderOrder=1;g.add(foam);}
+    /* dark contact shadow under every trap: contrast against the water */
+    var ao=new THREE.Mesh(GEO.aoDisc,MAT.aoDisc);
+    ao.rotation.x=-Math.PI/2;
+    var arad=TRAP_WARN[o.type]||[4,4];
+    ao.scale.set(arad[0]*.92,arad[1]*.92,1);ao.position.y=.16;
+    ao.renderOrder=1;g.add(ao);
+    /* big red warning sign directly above the trap, on the near side
+       so it is never hidden behind the trap itself */
+    if(TRAP_SIGNS[o.type]){
+      var sign=signSprite(o.type);
+      sign.position.set(0,5.4,-2.6);
+      g.add(sign);g.userData.sign=sign;}
     g.position.set(x,0,o.dist);
     g.userData.o=o;
-    trackGroup.add(g);obstacleMeshes.push(g);});
+    trackGroup.add(g);obstacleMeshes.push(g);
+    addTrapWarning(o,g);});
 }
 var PICK_GEO={};
 function buildPickupGeos(){
