@@ -23,7 +23,7 @@
   .openTitle{font-weight:1000;font-style:italic;color:#fff;font-size:clamp(40px,11vw,72px);line-height:.95;
     text-shadow:0 3px 0 #e8542f,0 7px 0 rgba(0,60,70,.35),0 14px 28px rgba(0,40,50,.45);animation:fadeUp .8s .3s both}
   .openTitle span{color:#ffd23f}
-  #credit{padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  #credit{padding:10px 22px;border-radius:999px;background:rgba(6,85,95,.45);
     color:#fff;font-weight:800;letter-spacing:.06em;font-size:clamp(14px,4vw,19px);box-shadow:0 8px 30px rgba(0,50,60,.25);animation:fadeUp .8s .45s both}
   #opening .tap{color:rgba(255,255,255,.9);font-size:13px;font-weight:700;letter-spacing:.14em;animation:fadeUp .8s .8s both}
   @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -74,7 +74,7 @@
     font-size:17px;font-weight:1000;letter-spacing:.05em;box-shadow:0 6px 0 #06685d,0 14px 28px rgba(0,40,50,.35);transition:transform .1s,box-shadow .1s}
   #onlineBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #06685d,0 8px 18px rgba(0,40,50,.35)}
   /* ---------- Online lobby ---------- */
-  #lobbyPanel{max-height:94dvh;overflow-y:auto}
+  #lobbyPanel{max-height:94dvh;overflow-y:auto;padding:18px 20px}
   #roomCode{font-size:32px;font-weight:1000;letter-spacing:.14em;color:#0b6e7d;line-height:1.1}
   #lobbyStatus{font-size:12.5px;font-weight:900;color:#4a6b70;min-height:17px}
   .lobbyRow{display:flex;gap:8px;margin-top:9px}
@@ -99,7 +99,7 @@
   #mapPickName{flex:1;font-size:13.5px;font-weight:1000;color:#0d3b42;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mapArrow{width:38px;height:34px;border-radius:10px;background:#fff;color:#0b6e7d;font-size:16px;font-weight:1000;flex:none}
   .mapArrow:disabled{opacity:.35}
-  .lobbyNote{font-size:11px;font-weight:800;color:#6b8a8e;margin-top:9px;line-height:1.4}
+  
   /* ---------- Results ranking ---------- */
   #rankList{margin:4px 0 6px;display:flex;flex-direction:column;gap:4px;text-align:left}
   .rankRow{display:flex;align-items:center;gap:8px;background:#eef8f7;border-radius:12px;padding:5px 11px;
@@ -116,17 +116,17 @@
   /* ---------- HUD ---------- */
   #hud{position:fixed;top:0;left:0;right:0;z-index:20;padding:max(8px,env(safe-area-inset-top)) 12px 0;pointer-events:none}
   #hudRow{display:flex;align-items:center;gap:6px}
-  .chip{background:rgba(6,55,65,.5);color:#fff;font-weight:1000;border-radius:999px;padding:5px 11px;font-size:14px;backdrop-filter:blur(8px);white-space:nowrap;line-height:1.15}
+  .chip{background:rgba(6,55,65,.62);color:#fff;font-weight:1000;border-radius:999px;padding:5px 11px;font-size:14px;white-space:nowrap;line-height:1.15}
   .chip small{font-size:9.5px;opacity:.75;font-weight:900;margin-left:2px}
   #posChip{background:rgba(247,127,0,.9);font-size:16px;padding:6px 13px}
   #speedChip{transition:background .18s,transform .18s}
   #speedChip.hot{background:rgba(247,127,0,.96);transform:scale(1.12)}
   #starChip.pop{animation:chipPop .45s cubic-bezier(.2,1.8,.4,1)}
   @keyframes chipPop{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
-  .iconBtn{pointer-events:auto;width:38px;height:38px;border-radius:50%;background:rgba(6,55,65,.5);color:#fff;font-size:16px;font-weight:1000;backdrop-filter:blur(8px);flex:none}
+  .iconBtn{pointer-events:auto;width:38px;height:38px;border-radius:50%;background:rgba(6,55,65,.62);color:#fff;font-size:16px;font-weight:1000;flex:none}
   .iconBtn:active{transform:scale(.92)}
   #hudSpacer{flex:1}
-  #progressWrap{margin:7px auto 0;width:min(520px,80vw);height:11px;border-radius:999px;background:rgba(6,55,65,.42);position:relative;backdrop-filter:blur(6px)}
+  #progressWrap{margin:7px auto 0;width:min(520px,80vw);height:11px;border-radius:999px;background:rgba(6,55,65,.42);position:relative;}
   #progressFill{position:absolute;left:2.5px;top:2.5px;bottom:2.5px;border-radius:999px;background:linear-gradient(90deg,#2ec4b6,#ffd23f);width:0%}
   .pTick{position:absolute;top:2px;bottom:2px;width:2px;background:rgba(255,255,255,.7);border-radius:2px;transform:translateX(-50%)}
   .pDot{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;border:2px solid #fff;transform:translate(-50%,-50%);box-shadow:0 2px 5px rgba(0,0,0,.35);z-index:2}
@@ -135,17 +135,17 @@
   #gapRow{display:flex;gap:3px;justify-content:center;margin-top:6px;flex-wrap:nowrap;max-width:100vw}
   .gapChip{color:#fff;font-weight:1000;font-size:9px;letter-spacing:0;padding:2px 5px;border-radius:999px;
     border:1.5px solid rgba(255,255,255,.85);box-shadow:0 3px 9px rgba(0,40,50,.35);white-space:nowrap;line-height:1.25}
-  #distTxt{text-align:center;color:#fff;font-weight:900;font-size:11px;margin-top:4px;text-shadow:0 1px 5px rgba(0,40,50,.8)}
+  #distTxt{display:none;text-align:center;color:#fff;font-weight:900;font-size:11px;margin-top:4px;text-shadow:0 1px 5px rgba(0,40,50,.8)}
   #effects{display:flex;gap:5px;justify-content:center;margin-top:5px}
   #effects:empty{display:none}
   .fx{background:rgba(255,210,63,.94);color:#5b3a00;font-size:13px;font-weight:1000;padding:2px 9px;border-radius:999px;line-height:1.3}
-  #minimap{position:fixed;right:9px;top:126px;z-index:19;width:44px;height:154px;border-radius:13px;
-    background:rgba(6,45,58,.45);backdrop-filter:blur(5px);box-shadow:0 6px 18px rgba(0,40,50,.3);pointer-events:none}
+  #minimap{position:fixed;right:9px;top:112px;z-index:19;width:44px;height:154px;border-radius:13px;
+    background:rgba(6,45,58,.45);box-shadow:0 6px 18px rgba(0,40,50,.3);pointer-events:none}
   #mapBanner{position:fixed;left:50%;top:15%;width:max-content;max-width:94vw;transform:translate(-50%,-8px);z-index:24;text-align:center;pointer-events:none;
-    background:rgba(6,55,65,.55);color:#fff;border-radius:15px;padding:7px 18px;opacity:0;transition:opacity .3s,transform .3s;backdrop-filter:blur(8px)}
+    background:rgba(6,55,65,.55);color:#fff;border-radius:15px;padding:7px 18px;opacity:0;transition:opacity .3s,transform .3s}
   #mapBanner.show{opacity:1;transform:translate(-50%,0)}
   #mapBanner b{display:block;font-size:clamp(16px,4.5vw,22px);font-weight:1000;font-style:italic;line-height:1.15}
-  #mapBanner span{font-size:11px;font-weight:800;opacity:.9}
+  #mapBanner span{display:none}
   #bumpTag{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-6deg) scale(.6);z-index:24;pointer-events:none;
     background:#e8542f;color:#fff;font-weight:1000;font-style:italic;font-size:17px;padding:4px 15px;border-radius:999px;
     box-shadow:0 8px 20px rgba(120,30,0,.45);opacity:0;transition:opacity .15s,transform .15s}
@@ -155,7 +155,7 @@
   #steerPad{position:fixed;left:16px;bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20}
   #joyBase{position:relative;width:124px;height:124px;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;
     background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.20),rgba(10,80,95,.34) 68%);
-    border:3px solid rgba(255,255,255,.5);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+    border:3px solid rgba(255,255,255,.5);
     box-shadow:0 12px 30px rgba(0,40,50,.35),inset 0 0 0 14px rgba(255,255,255,.07)}
   #joyKnob{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;pointer-events:none;
     transform:translate(-50%,-50%);
@@ -167,7 +167,7 @@
   .jaU{left:50%;top:7px;transform:translateX(-50%)}.jaD{left:50%;bottom:7px;transform:translateX(-50%)}
   .jaL{left:9px;top:50%;transform:translateY(-50%)}.jaR{right:9px;top:50%;transform:translateY(-50%)}
   .ctlBtn{width:76px;height:76px;border-radius:50%;color:#fff;font-weight:1000;background:rgba(10,90,105,.42);
-    border:3px solid rgba(255,255,255,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
+    border:3px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
   .ctlBtn .ico{font-size:30px;line-height:1;text-shadow:0 2px 5px rgba(0,0,0,.45)}
   .ctlBtn.hit{background:rgba(255,183,3,.82);transform:scale(.93)}
   #gasBtn{position:fixed;right:16px;bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;
@@ -180,7 +180,7 @@
   #gasBtn.hit{transform:scale(.92);background:radial-gradient(circle at 50% 32%,#ffd23f,#f77f00);box-shadow:0 4px 14px rgba(120,40,0,.4),0 0 34px rgba(255,183,3,.75)}
 
   /* ---------- Overlays ---------- */
-  .overlay{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,40,50,.45);backdrop-filter:blur(3px)}
+  .overlay{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,40,50,.45);}
   .panel{animation:panelPop .45s cubic-bezier(.2,1.5,.4,1) both;background:rgba(255,255,255,.95);border-radius:26px;padding:24px 26px;text-align:center;width:min(410px,100%);box-shadow:0 24px 60px rgba(0,30,40,.45)}
   .panel h2{margin:0 0 4px;font-size:32px;font-weight:1000;font-style:italic;color:#0b6e7d}
   .panel .sub{color:#4a6b70;font-weight:800;margin:0 0 12px}
@@ -193,9 +193,20 @@
   .bigBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #c1440e}
   .ghostBtn{display:block;width:100%;padding:13px;border-radius:999px;background:#e8f7f5;color:#0b6e7d;font-size:16px;font-weight:1000;margin-top:10px}
   #countdown{position:fixed;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;pointer-events:none}
-  #countNum{font-size:min(36vw,180px);font-weight:1000;font-style:italic;color:#fff;text-shadow:0 6px 0 #e8542f,0 18px 44px rgba(0,40,50,.55)}
-  #countNum.zoom{animation:zoom .62s cubic-bezier(.2,1.5,.4,1) both}
-  @keyframes zoom{from{transform:scale(2.1);opacity:0}to{transform:scale(1);opacity:1}}
+  #countNum{font-size:min(30vw,150px);font-weight:1000;font-style:italic;color:#fff;text-shadow:0 4px 0 #e8542f;will-change:transform}
+  #countNum.zoom{animation:zoom .42s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes zoom{from{transform:scale(1.45);opacity:0}to{transform:scale(1);opacity:1}}
+  /* preparing: instant tap feedback while the map finishes building */
+  #prepOverlay{position:fixed;inset:0;z-index:34;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#63c8ec 0%,#1aa6b7 52%,#0b6e7d 100%)}
+  .prepCard{text-align:center;color:#fff}
+  .prepSpin{font-size:54px;line-height:1;animation:prepBob .7s ease-in-out infinite alternate;will-change:transform}
+  @keyframes prepBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-12px) rotate(4deg)}}
+  #prepMap{font-weight:1000;font-style:italic;font-size:22px;margin:12px 0 14px;text-shadow:0 2px 0 rgba(6,60,70,.45)}
+  .prepBar{width:min(240px,64vw);height:10px;margin:0 auto;border-radius:999px;background:rgba(6,55,65,.45);overflow:hidden}
+  #prepFill{display:block;height:100%;width:100%;border-radius:999px;background:#ffd23f;transform:scaleX(0);transform-origin:left}
+  #prepPct{font-weight:1000;font-size:14px;margin-top:9px;opacity:.92}
+  @media (prefers-reduced-motion:reduce){.prepSpin{animation:none}}
   #toast{position:fixed;left:50%;top:21%;transform:translateX(-50%);z-index:24;background:rgba(6,55,65,.68);color:#fff;font-weight:1000;
     padding:5px 14px;border-radius:999px;font-size:12.5px;pointer-events:none;opacity:0;transition:opacity .22s;white-space:nowrap;max-width:94vw}
   #toast.show{opacity:1}
@@ -213,7 +224,7 @@
     .chip{font-size:12.5px;padding:5px 9px}.chip small{font-size:8.5px}
     #posChip{font-size:15px;padding:5px 11px}.iconBtn{width:34px;height:34px;font-size:14px}
     .gapChip{font-size:10px;padding:2px 7px}
-    #minimap{top:118px;width:40px;height:140px}
+    #minimap{top:104px;width:40px;height:140px}
     .track .tname{font-size:11px}
   }
   @media (max-height:520px){ /* landscape phones */
@@ -271,7 +282,7 @@
   <div id="mapLabel">CHOOSE YOUR MAP · 24</div>
   <div id="tracks"></div>
   <button id="playBtn">▶ PLAY</button>
-  <button id="onlineBtn">🌐 ONLINE · 2–6 FRIENDS</button>
+  <button id="onlineBtn">🌐 ONLINE</button>
   <div class="howto">
     <span>⛽ Hold GAS</span>
     <span>🕹️ Joystick steers</span>
@@ -309,14 +320,18 @@
 <button id="gasBtn" class="hidden" aria-label="Hold for gas"><span class="ico">⛽</span><span class="lbl">GAS</span></button>
 
 <div id="countdown" class="hidden"><div id="countNum">3</div></div>
+<div id="prepOverlay" class="hidden" role="status" aria-label="Loading map"><div class="prepCard">
+  <div class="prepSpin">🚤</div><div id="prepMap"></div>
+  <div class="prepBar"><i id="prepFill"></i></div>
+  <div id="prepPct">0%</div>
+</div></div>
 <div id="toast"></div>
 
 <div id="pauseOverlay" class="overlay hidden">
   <div class="panel">
     <h2>PAUSED</h2>
-    <p class="sub">The river is waiting for you.</p>
     <button class="bigBtn" id="resumeBtn">▶ RESUME</button>
-    <button class="ghostBtn" id="restartBtn">↻ RESTART RACE</button>
+    <button class="ghostBtn" id="restartBtn">↻ RESTART</button>
     <button class="ghostBtn" id="quitBtn">⌂ MAPS</button>
   </div>
 </div>
@@ -327,12 +342,12 @@
     <p class="sub" id="resultSub">White Cat wins the river!</p>
     <div id="rankList"></div>
     <div class="stats">
-      <div class="stat"><b id="rTime">0:00.0</b><span>YOUR TIME</span></div>
-      <div class="stat"><b id="rStars">⭐ 0</b><span>STARS</span></div>
-      <div class="stat"><b id="rBest">—</b><span>BEST TIME</span></div>
+      <div class="stat"><b id="rTime">0:00.0</b><span>TIME</span></div>
+      <div class="stat"><b id="rStars">⭐ 0</b><span>⭐</span></div>
+      <div class="stat"><b id="rBest">—</b><span>BEST</span></div>
     </div>
-    <button class="bigBtn" id="nextBtn">NEXT MAP ▶</button>
-    <button class="ghostBtn" id="againBtn">↻ RACE AGAIN</button>
+    <button class="bigBtn" id="nextBtn">NEXT ▶</button>
+    <button class="ghostBtn" id="againBtn">↻ AGAIN</button>
     <button class="ghostBtn" id="resultMenuBtn">⌂ MAPS</button>
   </div>
 </div>
@@ -340,25 +355,24 @@
 <!-- Online lobby -->
 <div id="lobbyOverlay" class="overlay hidden">
   <div class="panel" id="lobbyPanel">
-    <h2>🌐 ONLINE RACE</h2>
-    <p class="sub">2–6 friends · empty seats race as computer boats</p>
+    <h2>🌐 ONLINE</h2>
     <div id="roomCode">••••••</div>
-    <div id="lobbyStatus">Create a room or join with a code</div>
+    <div id="lobbyStatus"></div>
     <div class="lobbyRow">
-      <button class="smallBtn" id="copyCodeBtn" disabled>📋 Copy Code</button>
-      <button class="smallBtn" id="shareInviteBtn" disabled>🔗 Share Invite</button>
+      <button class="smallBtn" id="copyCodeBtn" disabled aria-label="Copy code">📋 Copy</button>
+      <button class="smallBtn" id="shareInviteBtn" disabled aria-label="Share invite">🔗 Invite</button>
     </div>
     <div class="lobbyRow">
-      <input id="nameInput" maxlength="12" placeholder="Your name" autocomplete="off">
+      <input id="nameInput" maxlength="12" placeholder="Name" autocomplete="off">
     </div>
     <div class="lobbyRow">
-      <button class="smallBtn go" id="createRoomBtn">＋ Create Room</button>
+      <button class="smallBtn go" id="createRoomBtn">＋ Create</button>
       <input id="joinInput" maxlength="9" placeholder="CODE" autocomplete="off">
       <button class="smallBtn" id="joinRoomBtn">Join</button>
     </div>
     <div id="mapPick">
       <button class="mapArrow" id="mapPrevBtn" aria-label="Previous map">◀</button>
-      <div id="mapPickName">🗺️ Sundarbans Mangrove</div>
+      <div id="mapPickName">Sundarbans Mangrove</div>
       <button class="mapArrow" id="mapNextBtn" aria-label="Next map">▶</button>
     </div>
     <div id="seatList"></div>
@@ -367,7 +381,6 @@
       <button class="smallBtn go" id="startOnlineBtn" disabled>▶ START</button>
     </div>
     <button class="ghostBtn" id="leaveLobbyBtn">⌂ Leave</button>
-    <div class="lobbyNote">Tap a free seat to change your animal. The host picks the map and starts when everyone is ready.</div>
   </div>
 </div>
 
@@ -463,6 +476,8 @@ var START_DIST=[16,10,2,13,7,4]; /* staggered grid, player near the back */
 var PLAYER=2; /* solo seat; online the host assigns your seat */
 var NET={active:false}; /* online module fills this in below */
 function boatName(b){return b.displayName||(b.idx===PLAYER&&!NET.active?"YOU":b.def.name);}
+function escHtml(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 var state="opening";           // opening | menu | countdown | racing | paused | finished
 var trackIdx=4,unlocked=TRACKS.length;  // default map: Sundarbans Mangrove; all 24 maps open
 var best=[],starsBest=[],totalStars=0;
@@ -474,6 +489,7 @@ var dragX=null,steerTarget=null,gasHeld=false,btnSteer=0,keySteer=0,keyGas=false
 var joySteer=0,joyGas=0,joyBrake=0;
 var gasLevelNow=0; /* 0..1, drives flame jet / bow lift / engine pitch */
 var lastScrollMs=-1e9,builtTrackIdx=-1,trackBuildTimer=null;
+var buildJob=null,warmedTrackIdx=-1,pendingRace=null,pumpTimer=null;
 /* same query as the CSS: phones get a static menu, zero 3D rendering */
 var menuStaticMQ=null;
 try{menuStaticMQ=matchMedia("(pointer:coarse),(max-width:760px)");}catch(e){}
@@ -680,32 +696,97 @@ function buildMini(){
 }
 function resetBoats(){
   boats=RACERS.map(function(r,i){return{def:r,idx:i,x:r.lane,vx:0,dist:START_DIST[i],speed:0,phase:hash(i*13)*6,
-    angle:0,tilt:0,tiltV:0,spin:0,steerSm:0,trapCool:0,finished:false,finishTime:0,wob:hash(i*17)*6.28,dot:null};});
+    angle:0,tilt:0,tiltV:0,spin:0,steerSm:0,trapCool:0,trapDrag:0,finished:false,finishTime:0,wob:hash(i*17)*6.28,dot:null};});
   raceTime=0;playerFinishTime=0;starsGot=0;coinsGot=0;invuln=0;bankCool=0;shake=0;lastCheckpoint=0;fogBoost=0;
   gasHeld=false;btnSteer=0;keySteer=0;keyGas=false;joySteer=0;joyGas=0;joyBrake=0;gasLevelNow=0;bumpPairCool={};bumpTagT=0;
   fx.boost=0;fx.shield=0;fx.magnet=0;fx.propeller=0;fx.dolphin=0;fx.double=0;fx.ghost=0;fx.tailwind=0;fx.lucky=0;steerTarget=null;dragX=null;
   camDist=0;camLat=centerAt(0)+boats[PLAYER].x*halfAt(0)*0.52;
 }
 function selectTrack(i){
+  if(i!==trackIdx&&buildJob&&buildJob.track!==i)buildJob=null; /* stale build: drop it */
   trackIdx=i;buildWorld();resetBoats();buildTrackCards();
   scheduleIdleBuild();}
-/* The 3D map rebuild is heavy: it only runs after a long idle pause
-   with no scrolling, so it can never hitch the card grid. PLAY
-   builds synchronously if the idle build never got its chance. */
+/* ---- Chunked prebuild: the selected map is built + shader/texture
+   warmed in small slices across frames while the player is still in
+   the menu/lobby, so PLAY never does heavy synchronous work. If PLAY
+   is tapped before it finishes, the tap still responds instantly:
+   a light preparing screen shows and the remaining slices run there
+   (bigger budget) before the countdown numbers start. ---- */
+function trackReady(){return !!(renderer&&builtTrackIdx===trackIdx&&warmedTrackIdx===trackIdx);}
+function startPrebuild(){
+  if(trackReady())return;
+  if(buildJob&&buildJob.track===trackIdx)return;
+  buildJob={track:trackIdx,iter:buildJobSteps(trackIdx),steps:0,
+    total:(renderer?46:116)+Math.round(TRACKS[trackIdx].len/55)};
+  kickPump();
+}
+/* timer fallback: slices keep flowing even if rAF is throttled
+   (battery saver, overlay, background frame starvation) */
+function kickPump(){
+  if(pumpTimer!=null||!buildJob)return;
+  pumpTimer=setTimeout(function(){
+    pumpTimer=null;pumpBuildJob();kickPump();
+  },state==="preparing"?0:110);
+}
 function scheduleIdleBuild(){
   clearTimeout(trackBuildTimer);
-  var tryBuild=function(){
-    if(state!=="menu"||!renderer||builtTrackIdx===trackIdx)return;
-    if(performance.now()-lastScrollMs<450||document.hidden){
-      trackBuildTimer=setTimeout(tryBuild,300);return;}
-    buildTrack3D();
-    if(state==="menu"&&!menuStatic())render3D(1/30,1); /* one fresh backdrop frame */
-  };
-  trackBuildTimer=setTimeout(tryBuild,650);}
+  /* short debounce: let the card tap paint + rapid card taps settle,
+     then start slicing — never wait for a long idle pause */
+  trackBuildTimer=setTimeout(function(){
+    if(state==="menu"||state==="opening")startPrebuild();
+  },70);}
+function pumpBuildJob(){
+  if(!buildJob)return;
+  if(state==="racing"||state==="countdown"||state==="finished"||state==="paused")return;
+  /* never fight the card-grid scroll: slices resume the moment it rests */
+  if(state==="menu"&&performance.now()-lastScrollMs<130)return;
+  var budget=state==="preparing"?15:5,start=performance.now();
+  try{
+    while(performance.now()-start<budget){
+      var r=buildJob.iter.next();buildJob.steps++;
+      if(state==="preparing"){
+        var f=Math.min(.96,buildJob.steps/buildJob.total);
+        $("prepFill").style.transform="scaleX("+f.toFixed(3)+")";
+        var pct=Math.round(f*100);
+        if(pumpBuildJob._pct!==pct){pumpBuildJob._pct=pct;
+          $("prepPct").textContent=pct+"%";}}
+      if(r.done){
+        buildJob=null;
+        if(state==="preparing"&&pendingRace){
+          var opts=pendingRace;pendingRace=null;beginCountdown(opts);}
+        break;}
+    }
+  }catch(e){
+    buildJob=null;
+    if(state==="preparing"){pendingRace=null;toMenu();
+      var b=$("errBox");b.classList.remove("hidden");
+      b.textContent="Map failed to load — tap PLAY again.";}
+  }
+}
 function startRace(opts){
   opts=opts||{};
+  if(state==="preparing"||state==="countdown")return;
+  if(opts.countDelay!=null&&opts.goAtMs==null)
+    opts.goAtMs=Date.now()+opts.countDelay*1000;
   clearTimeout(trackBuildTimer);
-  if(renderer&&builtTrackIdx!==trackIdx)buildTrack3D();
+  if(trackReady()){beginCountdown(opts);return;}
+  /* instant feedback, zero heavy work on the tap itself */
+  pendingRace=opts;state="preparing";
+  var t=TRACKS[trackIdx];
+  $("prepMap").textContent=t.icon+" "+t.name;
+  $("prepFill").style.transform="scaleX(0.04)";
+  pumpBuildJob._pct=0;$("prepPct").textContent="0%";
+  document.body.classList.remove("menu-open");
+  $("menu").classList.add("hidden");$("lobbyOverlay").classList.add("hidden");
+  $("resultOverlay").classList.add("hidden");$("pauseOverlay").classList.add("hidden");
+  $("hud").classList.add("hidden");$("steerPad").classList.add("hidden");
+  $("gasBtn").classList.add("hidden");$("minimap").classList.add("hidden");
+  $("countdown").classList.add("hidden");
+  $("prepOverlay").classList.remove("hidden");
+  startPrebuild();
+}
+function beginCountdown(opts){
+  opts=opts||{};
   settleQuality(); /* queued tier lands here, never mid-race */
   buildWorld();resetBoats();planWeather(opts.weatherPlan);
   if(NET.active)applyNetSeats();
@@ -713,36 +794,23 @@ function startRace(opts){
   pickupMeshes.forEach(function(g,i){if(pickups[i])g.userData.k=pickups[i];});
   camInit=false;
   state="countdown";countShown=9;
-  /* snappy count: 3-2-1 at 0.65s beats + a short GO, and every
-     heavy first-frame cost (shader compile, texture upload,
-     shadow + reflection passes, particle pool) is paid NOW,
-     before the first number shows — never during the count */
-  countT=opts.countDelay!=null?opts.countDelay:2.3;
+  /* crisp beats: 3-2-1 at 0.65s + short GO; online keeps the host clock */
+  countT=opts.goAtMs!=null?clamp((opts.goAtMs-Date.now())/1000,.85,4):2.3;
   buildGapChips();
   document.body.classList.remove("menu-open");
+  $("prepOverlay").classList.add("hidden");
   $("menu").classList.add("hidden");$("resultOverlay").classList.add("hidden");
-  $("pauseOverlay").classList.add("hidden");
+  $("pauseOverlay").classList.add("hidden");$("lobbyOverlay").classList.add("hidden");
   $("hud").classList.remove("hidden");$("steerPad").classList.remove("hidden");
   $("gasBtn").classList.remove("hidden");$("minimap").classList.remove("hidden");
   $("countdown").classList.remove("hidden");
   var t=TRACKS[trackIdx];
   $("mapBannerName").textContent=t.icon+" "+t.name;
-  $("mapBannerSub").textContent=(t.len/1000).toFixed(1)+" km";
+  $("mapBannerSub").textContent="";
   var mb=$("mapBanner");mb.classList.add("show");
-  setTimeout(function(){mb.classList.remove("show");},1900);
+  setTimeout(function(){mb.classList.remove("show");},1250);
   buildProgress();updateHUD(true);updateFxChips();
-  warmUpRace();
-}
-function warmUpRace(){
-  if(!renderer)return;
-  try{
-    var p=boats[PLAYER];
-    spawnP3(worldX3(p.dist,p.x),1,p.dist,0,1,0,.05,.2,"#ffffff",9.8,0);
-    if(renderer.compile)renderer.compile(scene,camera);
-    if(tier.refl>0)renderReflection();
-    renderer.shadowMap.needsUpdate=true;
-    render3D(1/60,1);render3D(1/60,1);
-  }catch(e){}
+  if(renderer)renderer.shadowMap.needsUpdate=true;
 }
 function buildProgress(){
   var wrap=$("progressWrap");
@@ -756,6 +824,7 @@ function buildProgress(){
     wrap.appendChild(el);b.dot=el;});
 }
 function toMenu(){
+  pendingRace=null;$("prepOverlay").classList.add("hidden");
   settleQuality();clearWeather();
   state="menu";camInit=false;buildTrackCards();
   $("hud").classList.add("hidden");$("steerPad").classList.add("hidden");$("gasBtn").classList.add("hidden");
@@ -791,10 +860,10 @@ function planWeather(plan){
   if(plan){weather.plan=plan;
     if(plan.on){weather.inten=plan.inten;weather.dir=plan.dir;
       weather.warnAt=plan.warnAt;weather.dur=plan.dur;}
-    weather.warm=4;ensureNoiseBuf();return;}
+    weather.warm=2;ensureNoiseBuf();return;}
   /* pre-warm rain/rainbow shaders + buffers during the countdown
      frames (invisible, 8 points) so storm onset compiles nothing */
-  weather.warm=4;ensureNoiseBuf();
+  weather.warm=2;ensureNoiseBuf();
   var decor=TRACKS[trackIdx].decor,inten,chance;
   if(decor==="sea"||decor==="island"||decor==="mangrove"||decor==="rPadma"||
      decor==="rMeghna"||decor==="padma"||decor==="golden"){inten=1;chance=.92;}
@@ -1112,12 +1181,13 @@ $("quitBtn").addEventListener("click",function(){sfx.click();
   if(NET.active)leaveOnline(true);toMenu();});
 $("pauseBtn").addEventListener("click",function(){togglePause();});
 function togglePause(){
+  if(state==="preparing")return;
   if(NET.active){ /* the room keeps racing; this is just a menu */
     var ov=$("pauseOverlay");
     if(ov.classList.contains("hidden")){
-      $("resumeBtn").textContent="▶ BACK TO RACE";
+      $("resumeBtn").textContent="▶ RACE";
       $("restartBtn").classList.add("hidden");
-      $("quitBtn").textContent="⌂ LEAVE ROOM";
+      $("quitBtn").textContent="⌂ LEAVE";
       ov.classList.remove("hidden");}
     else ov.classList.add("hidden");
     return;}
@@ -1167,7 +1237,7 @@ function update(dt){
     boats.forEach(function(b){b.phase+=dt*1.6;});
     camDist=p.dist;camLat=centerAt(p.dist)+p.x*halfAt(p.dist)*0.52;
     if(countT<=0){state="racing";$("countdown").classList.add("hidden");
-      for(var ci=0;ci<46*quality;ci++)
+      for(var ci=0;ci<16*quality;ci++)
         spawnP3(worldX3(p.dist,p.x)+(Math.random()-.5)*8,2.6,p.dist+(Math.random()-.5)*6,
           (Math.random()-.5)*6,6+Math.random()*5,(Math.random()-.5)*6,
           1+Math.random()*.6,.38,["#ffd23f","#ff5d8f","#2ec4b6","#ffffff"][ci%4],6);}
@@ -1184,10 +1254,12 @@ function update(dt){
   var cap=(fx.boost>0?37.5:31.5)+(fx.propeller>0?3.5:0)+(fx.tailwind>0?5:0); /* ~113 km/h flat out */
   var target=gas?lerp(12.5,cap,gasLevel):12.5;
   if(state==="racing"&&joyBrake>.12)target=Math.min(target,lerp(12.5,3.5,joyBrake));
-  var rate=gas?1.75:(p.speed>target?.75:1.5); /* hard launch, felt at once */
+  /* trap drag: held slow ~1s after a hit, then GAS speeds back up */
+  if(p.trapDrag>0){p.trapDrag-=dt;target=Math.min(target,6);}
+  var rate=p.trapDrag>0?3.2:(gas?1.75:(p.speed>target?.75:1.5));
   p.speed+=(target-p.speed)*Math.min(1,dt*rate);
-  if(gas)p.speed+=dt*4.2*gasLevel*Math.max(0,1-p.speed/cap); /* extra shove off the line */
-  if(fx.boost>0&&p.speed<32)p.speed=Math.min(32,p.speed+dt*14);
+  if(gas&&p.trapDrag<=0)p.speed+=dt*4.2*gasLevel*Math.max(0,1-p.speed/cap);
+  if(fx.boost>0&&p.trapDrag<=0&&p.speed<32)p.speed=Math.min(32,p.speed+dt*14);
   /* Inputs are screen-space (+ = right: joystick right, ▶/D key).
      The chase camera looks along +Z (track runs +Z), so track-space
      +lat (world +X) appears on the screen LEFT. Negate here, at the
@@ -1256,7 +1328,8 @@ function update(dt){
     var gap=b.dist-p.dist;
     if(gap>70)rt-=1.7;else if(gap<-70)rt+=1.5;
     if(b.finished)rt=6;
-    b.speed+=(rt-b.speed)*Math.min(1,dt*.75);
+    if(b.trapDrag>0){b.trapDrag-=dt;rt=Math.min(rt,6);}
+    b.speed+=(rt-b.speed)*Math.min(1,dt*(b.trapDrag>0?2.6:.75));
     var want=b.def.lane+Math.sin(b.dist*.008+b.wob)*.16+clamp(slopeAt(b.dist+34)*1.5,-.38,.38);
     for(var j=0;j<obstacles.length;j++){var o=obstacles[j];
       if(o.dist>b.dist+5&&o.dist<b.dist+46&&Math.abs(o.x-b.x)<.36){want=o.x+(o.x>0?-.58:.58);break;}
@@ -1286,7 +1359,9 @@ function update(dt){
     else for(var tj=0;tj<obstacles.length;tj++){var to=obstacles[tj];
       if(to.dist<b.dist-8)continue;if(to.dist>b.dist+8)break;
       if(Math.abs(to.dist-b.dist)<6&&Math.abs(to.x-b.x)<.3&&trapActive(to)){
-        b.speed*=.6;b.spin+=(to.x>b.x?-1:1)*.3;b.tiltV+=(to.x>b.x?-2.4:2.4);
+        b.speed=Math.max(4.5,b.speed*.42);b.trapDrag=1.05;
+        b.vx+=(b.x>=to.x?1:-1)*.55;
+        b.spin+=(to.x>b.x?-1:1)*.3;b.tiltV+=(to.x>b.x?-2.4:2.4);
         b.trapCool=2.6;splashAt(b.dist,b.x,16);break;}}
     if(!b.finished&&b.dist>=t.len){b.finished=true;b.finishTime=raceTime;}
     for(var pk=0;pk<pickups.length;pk++){var kk=pickups[pk];
@@ -1299,7 +1374,7 @@ function update(dt){
         else if(kk.kind==="shield"||kk.kind==="calm"||kk.kind==="ghost")b.trapCool=Math.max(b.trapCool,6);
         else if(kk.kind==="anchor"||kk.kind==="splash"){
           if(p.dist>b.dist-130&&p.dist<b.dist+40&&fx.shield<=0){
-            p.speed*=.78;p.spin+=(p.x>b.x?-1:1)*.3;
+            p.speed=Math.max(5,p.speed*.55);p.trapDrag=Math.max(p.trapDrag,.9);p.spin+=(p.x>b.x?-1:1)*.3;
             toast(kk.kind==="anchor"?"⚓ Anchored!":"💦 Splashed!");sfx.hit();}
           else if(fx.shield>0)toast("🛡️ Shield!");}
         splashAt(b.dist,b.x,12,"#ffdc5a",4);
@@ -1407,7 +1482,7 @@ function bankCheck(b,isPlayer){
   var side=b.x>0?1:-1;
   b.x=side*0.94;
   b.vx=-side*Math.max(0.35,Math.abs(b.vx)*0.55);   /* bounce back in, never stuck */
-  b.speed=Math.max(6,b.speed*0.82);
+  b.speed=Math.max(5.5,b.speed*0.68);b.trapDrag=Math.max(b.trapDrag||0,.45);
   b.tiltV+=side*2.4;
   if(isPlayer&&bankCool<=0){
     bankCool=0.9;shake=Math.max(shake,.45);sfx.scrape();
@@ -1423,7 +1498,7 @@ function islandCheck(b,isPlayer){
       var side=latD>=0?1:-1;
       b.x=is.x+side*is.w;
       b.vx=side*Math.max(0.5,Math.abs(b.vx));
-      b.speed=Math.max(6.5,b.speed*0.8);
+      b.speed=Math.max(5.5,b.speed*0.62);b.trapDrag=Math.max(b.trapDrag||0,.6);
       b.tiltV+=side*2.8;
       if(isPlayer&&bankCool<=0){bankCool=0.9;shake=Math.max(shake,.5);sfx.scrape();
         splashAt(b.dist,b.x,18);
@@ -1502,7 +1577,8 @@ var TRAP_TOAST={oil:"🛢️ Oil!",ice:"🧊 Ice!",
 function trapHit(o,slow,spinAmt){
   var p=boats[PLAYER];
   if(fx.shield>0){toast("🛡️ Shield!");sfx.shield();}
-  else{p.speed*=slow;p.spin+=(o.x>p.x?-1:1)*spinAmt;
+  else{p.speed=Math.max(4.5,p.speed*slow);p.trapDrag=Math.max(p.trapDrag,1.0);
+    p.vx+=(p.x>=o.x?1:-1)*.6;p.spin+=(o.x>p.x?-1:1)*spinAmt;
     p.tiltV+=(o.x>p.x?-2.8:2.8);shake=Math.max(shake,.6);
     toast(TRAP_TOAST[o.type]||"⚠️ Trap!");
     if(o.type==="shark")sfx.shark();else if(o.type==="croc")sfx.snap();
@@ -1524,7 +1600,7 @@ function checkCollisions(dt){
       if(dd<-10)o.warned=false;}
     if(o.type==="whirl"){
       if(Math.abs(dd)<14&&latD<.44){
-        p.x+=(o.x-p.x)*dt*1.6;p.speed=Math.max(4,p.speed-dt*7);p.spin+=dt*1.8;
+        p.x+=(o.x-p.x)*dt*1.6;p.speed=Math.max(4,p.speed-dt*10);p.trapDrag=Math.max(p.trapDrag,.4);p.spin+=dt*1.8;
         if(Math.random()<dt*22)splashAt(p.dist,p.x,3,"#c8f0ff",2);}
       continue;}
     if(o.type==="oil"||o.type==="ice"){        /* slippery zone */
@@ -1538,7 +1614,7 @@ function checkCollisions(dt){
       continue;}
     if(o.type==="sandbar"){                    /* heavy shallows */
       if(Math.abs(dd)<17&&latD<.52){
-        if(fx.shield<=0)p.speed=Math.max(5.5,p.speed-dt*13);
+        if(fx.shield<=0){p.speed=Math.max(5,p.speed-dt*16);p.trapDrag=Math.max(p.trapDrag,.45);}
         if(Math.random()<dt*16)splashAt(p.dist,p.x,4,"#e8d193",2.4);
         if(!o.hitDone){o.hitDone=true;toast(TRAP_TOAST.sandbar);sfx.scrape();}}
       continue;}
@@ -1565,7 +1641,7 @@ function checkCollisions(dt){
       continue;}
     if(o.type==="mud"){                        /* sticky mud: drag + heavy steering */
       if(Math.abs(dd)<16&&latD<.5){
-        if(fx.shield<=0){p.speed=Math.max(4.5,p.speed-dt*15);p.vx*=Math.exp(-dt*2.2);}
+        if(fx.shield<=0){p.speed=Math.max(4.5,p.speed-dt*17);p.trapDrag=Math.max(p.trapDrag,.5);p.vx*=Math.exp(-dt*2.2);}
         if(Math.random()<dt*14)splashAt(p.dist,p.x,3,"#8a6a44",2);
         if(!o.hitDone){o.hitDone=true;
           toast(fx.shield>0?"🛡️ Shield!":TRAP_TOAST.mud);sfx.scrape();}}
@@ -1580,8 +1656,8 @@ function checkCollisions(dt){
       continue;}
     if(o.type==="net"){                        /* tangle + drag */
       if(Math.abs(dd)<9&&latD<.46){
-        if(fx.shield<=0)p.speed=Math.max(5,p.speed-dt*16);
-        if(!o.hitDone&&invuln<=0){o.hitDone=true;trapHit(o,.55,.18);}}
+        if(fx.shield<=0){p.speed=Math.max(4.5,p.speed-dt*18);p.trapDrag=Math.max(p.trapDrag,.55);}
+        if(!o.hitDone&&invuln<=0){o.hitDone=true;trapHit(o,.45,.18);}}
       continue;}
     /* solid / timed traps */
     var half=(o.type==="log"||o.type==="crate"||o.type==="wheel"||o.type==="moored")?.36:
@@ -1594,13 +1670,14 @@ function checkCollisions(dt){
          o.type==="crate"||o.type==="coral"||o.type==="bambooTrap"||
          o.type==="moored"||o.type==="craneHook"){
         if(fx.shield>0){fx.shield=0;updateFxChips();toast("🛡️ Shield!");sfx.shield();}
-        else{p.speed*=.48;shake=1;p.tiltV+=(o.x>p.x?-3:3);
+        else{p.speed=Math.max(4,p.speed*.38);p.trapDrag=1.15;
+          p.vx+=(p.x>=o.x?1:-1)*.7;shake=1;p.tiltV+=(o.x>p.x?-3:3);
           toast(TRAP_TOAST[o.type]||"🪨 Rock!");
           sfx.hit();}
         invuln=1.3;splashAt(p.dist,p.x,28);
         if(navigator.vibrate)navigator.vibrate(60);
       }else{
-        trapHit(o,o.type==="shark"?.52:o.type==="croc"||o.type==="crab"?.55:.62,
+        trapHit(o,o.type==="shark"?.42:o.type==="croc"||o.type==="crab"?.45:.52,
                   o.type==="shark"?.5:.34);
       }
     }
@@ -1638,7 +1715,7 @@ function checkPickups(){
         if(bestR&&bestGap<130){
           if(NET.active&&isRemoteBoat(bestR))
             netSend({type:"effect",seat:bestR.idx,kind:k.kind});
-          else{bestR.speed*=k.kind==="anchor"?.5:.62;
+          else{bestR.speed=Math.max(4.5,bestR.speed*(k.kind==="anchor"?.42:.55));bestR.trapDrag=1.0;
             bestR.spin+=(bestR.x>p.x?-1:1)*.5;bestR.tiltV+=(bestR.x>p.x?-3:3);}
           splashAt(bestR.dist,bestR.x,24,"#ffffff",5);}
         sfx.hit();toast(k.kind==="anchor"?"⚓ ANCHOR DROP":"💦 SPLASH BOMB");}
@@ -1657,12 +1734,11 @@ function renderRankList(){
   var t=TRACKS[trackIdx],html="";
   sortedRacers().forEach(function(b,r){
     var tm=b.finished?fmtTime(b.finishTime):
-      Math.max(0,Math.round(t.len-b.dist))+"m left";
+      Math.max(0,Math.round(t.len-b.dist))+"m";
     html+='<div class="rankRow'+(b.idx===PLAYER?" me":"")+'">'+
       '<span class="pos">'+ORD[r]+'</span>'+
       '<span class="dot" style="background:'+b.def.hull+'"></span>'+
-      '<span class="who">'+boatName(b)+
-        (b.displayName?' <span style="color:#6b8a8e;font-size:11px">'+b.def.name+'</span>':"")+
+      '<span class="who">'+escHtml(boatName(b))+
       '</span><span class="tm">'+tm+'</span></div>';});
   if(renderRankList._h!==html){renderRankList._h=html;el.innerHTML=html;}
 }
@@ -1682,19 +1758,18 @@ function finishRace(){
       1.1+Math.random()*.7,.4,["#ffd23f","#ff5d8f","#2ec4b6"][i%3],6);
   $("resultTitle").textContent=(finishPlace===1?"🏆 ":"")+ORD[finishPlace-1]+" Place!";
   $("resultSub").textContent=
-    trackIdx===TRACKS.length-1&&finishPlace===1?"GOLDEN CHAMPION! White Cat takes the trophy! 🏆":
-    finishPlace===1?"White Cat wins "+t.name+"! 🎉":
-    finishPlace===2?"So close — bump them aside next time!":
-    "Good driving! Hold GAS, steer clean and bump rivals to go faster.";
+    trackIdx===TRACKS.length-1&&finishPlace===1?"🏆 Champion!":
+    finishPlace===1?"🎉 You win!":
+    finishPlace===2?"So close!":"Good race!";
   renderRankList();
   $("rTime").textContent=fmtTime(playerFinishTime);
   $("rStars").textContent="⭐"+starsGot+(coinsGot?" 🪙"+coinsGot:"");
   $("rBest").textContent=fmtTime(best[trackIdx]);
   var hasNext=!NET.active&&trackIdx+1<TRACKS.length;
   $("nextBtn").classList.toggle("hidden",!hasNext);
-  if(hasNext)$("nextBtn").textContent="NEXT MAP: "+TRACKS[trackIdx+1].name.toUpperCase()+" ▶";
-  $("againBtn").textContent=NET.active?"🌐 BACK TO LOBBY":"↻ RACE AGAIN";
-  $("resultMenuBtn").textContent=NET.active?"⌂ LEAVE ROOM":"⌂ MAPS";
+  if(hasNext)$("nextBtn").textContent="NEXT ▶";
+  $("againBtn").textContent=NET.active?"🌐 LOBBY":"↻ AGAIN";
+  $("resultMenuBtn").textContent=NET.active?"⌂ LEAVE":"⌂ MAPS";
   setTimeout(function(){if(state==="finished")$("resultOverlay").classList.remove("hidden");},900);
 }
 var hudTick=0;
@@ -1976,14 +2051,20 @@ function lumTex(size,scale,tintA,tintB,speckle){
     img.data[i+2]=clamp(tmp.b*m,0,1)*255;img.data[i+3]=255;}
   c.putImageData(img,0,0);return toTex(cv,true);}
 var TEX={};
-function buildTextures(){
+function* buildTextures(){
   var S=224; /* crisper procedural textures, still fast to generate */
   TEX.grass=lumTex(S,11,"#b9c4a8","#e6ecd8",true);
+  yield;
   TEX.rock=lumTex(S,6,"#9aa2a8","#e8ecee",true);
+  yield;
   TEX.plaster=lumTex(S,5,"#d8d2c8","#ffffff",false);
+  yield;
   TEX.normalGround=normalTexFromHeight(heightField(S,9,4,0,0),S,2.1);
+  yield;
   TEX.roughGround=roughTexGen(S,7,.88,.34,false);
+  yield;
   TEX.roughRock=roughTexGen(S,6,.82,.4,false);
+  yield;
   TEX.roughHull=roughTexGen(S,5,.34,.5,true);   /* streaky clearcoat wear */
   /* water normal: fBm chop + two ripple trains, tileable */
   var wh=new Float32Array(S*S),x,y;
@@ -1991,7 +2072,9 @@ function buildTextures(){
     var u=x/S,v=y/S;
     wh[y*S+x]=fbm(u*5,v*5,5,4)*.78+fbm(u*13+7,v*13+3,13,3)*.22;}
   TEX.normalWater=normalTexFromHeight(wh,S,.95);
+  yield;
   TEX.roughWater=roughTexGen(S,6,.45,.5,false);
+  yield;
   /* wood planks */
   var cv=makeCanvas(S),c=cv.getContext('2d');
   c.fillStyle="#a9744f";c.fillRect(0,0,S,S);
@@ -2002,6 +2085,7 @@ function buildTextures(){
       c.lineWidth=1.2;c.beginPath();var gy=py+4+hash(g2*7+p)*34;
       c.moveTo(0,gy);c.bezierCurveTo(S*.3,gy+3,S*.7,gy-3,S,gy+2);c.stroke();}}
   TEX.wood=toTex(cv,true);
+  yield;
   /* bark streaks */
   cv=makeCanvas(S);c=cv.getContext('2d');c.fillStyle="#6b4a2a";c.fillRect(0,0,S,S);
   for(var b=0;b<90;b++){var bx=hash(b*3.7)*S;
@@ -2009,6 +2093,7 @@ function buildTextures(){
     c.lineWidth=2+hash(b)*4;c.beginPath();c.moveTo(bx,0);
     c.bezierCurveTo(bx+8,S*.33,bx-8,S*.66,bx+4,S);c.stroke();}
   TEX.bark=toTex(cv,true);
+  yield;
   /* foam for wakes (alpha): soft broken dabs only — straight streak
      rectangles read as striped paper sheets beside the hull. Low
      alpha, feathered edges, wrapped in x and y so the scrolling
@@ -2032,12 +2117,14 @@ function buildTextures(){
       sg.addColorStop(1,"rgba(255,255,255,0)");
       c.fillStyle=sg;c.beginPath();c.arc(sx2+swx*S,sy2+swy*S,sr2,0,6.283);c.fill();}}
   TEX.foam=toTex(cv,true);
+  yield;
   /* soft round sprite */
   cv=makeCanvas(128);c=cv.getContext('2d');
   var rg=c.createRadialGradient(64,64,2,64,64,64);
   rg.addColorStop(0,"rgba(255,255,255,1)");rg.addColorStop(.4,"rgba(255,255,255,.45)");
   rg.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=rg;c.fillRect(0,0,128,128);
   TEX.soft=toTex(cv,true);TEX.soft.wrapS=TEX.soft.wrapT=THREE.ClampToEdgeWrapping;
+  yield;
   /* cloud puff */
   cv=makeCanvas(256);c=cv.getContext('2d');
   for(var cl=0;cl<26;cl++){var cx2=40+hash(cl*3.1)*176,cy2=96+hash(cl*7.7)*64,cr=22+hash(cl*5)*46;
@@ -2045,6 +2132,7 @@ function buildTextures(){
     cg.addColorStop(0,"rgba(255,255,255,.34)");cg.addColorStop(1,"rgba(255,255,255,0)");
     c.fillStyle=cg;c.beginPath();c.arc(cx2,cy2,cr,0,6.283);c.fill();}
   TEX.cloud=toTex(cv,true);TEX.cloud.wrapS=TEX.cloud.wrapT=THREE.ClampToEdgeWrapping;
+  yield;
   /* harbour buildings (map): pastel walls, bright daytime glass */
   cv=makeCanvas(S);c=cv.getContext('2d');c.fillStyle="#fdf6ec";c.fillRect(0,0,S,S);
   var cols=["#8ce6ff","#bdeaff","#ffd9e8","#fff3c4"];
@@ -2053,11 +2141,13 @@ function buildTextures(){
     c.fillRect(12+wx*40,10+wy*25,24,15);
     c.fillStyle="rgba(255,255,255,.75)";c.fillRect(12+wx*40,10+wy*25,24,4);}
   TEX.windows=toTex(cv,true);
+  yield;
   /* checkered start/finish */
   cv=makeCanvas(128);c=cv.getContext('2d');
   for(var cy3=0;cy3<4;cy3++)for(var cx3=0;cx3<8;cx3++){
     c.fillStyle=(cx3+cy3)%2?"#1c2733":"#ffffff";c.fillRect(cx3*16,cy3*32,16,32);}
   TEX.checker=toTex(cv,true);TEX.checker.repeat.set(7,1);
+  yield;
   /* whirlpool spiral */
   cv=makeCanvas(S);c=cv.getContext('2d');c.clearRect(0,0,S,S);
   c.lineCap="round";
@@ -2068,15 +2158,18 @@ function buildTextures(){
       if(t2===0)c.moveTo(px,py);else c.lineTo(px,py);}
     c.stroke();}
   TEX.spiral=toTex(cv,true);TEX.spiral.wrapS=TEX.spiral.wrapT=THREE.ClampToEdgeWrapping;
+  yield;
   /* lighthouse stripes */
   cv=makeCanvas(128);c=cv.getContext('2d');
   for(var st=0;st<6;st++){c.fillStyle=st%2?"#e63946":"#ffffff";c.fillRect(0,st*22,128,22);}
   TEX.stripes=toTex(cv,true);
+  yield;
   /* bird glyph */
   cv=makeCanvas(64);c=cv.getContext('2d');c.strokeStyle="rgba(25,40,55,.9)";
   c.lineWidth=5;c.lineCap="round";c.beginPath();
   c.moveTo(4,36);c.quadraticCurveTo(18,20,32,34);c.quadraticCurveTo(46,20,60,36);c.stroke();
   TEX.bird=toTex(cv,true);TEX.bird.wrapS=TEX.bird.wrapT=THREE.ClampToEdgeWrapping;
+  yield;
 }
 
 /* ---- shared materials + SSS foliage injection ---- */
@@ -2249,7 +2342,7 @@ function noiseDisplace(geo,amp,freq,seed,flatBottom){
 var renderer=null,scene=null,camera=null,composer=null,gradePass=null;
 var curSunDir=null;
 var sunLight=null,hemiLight=null,fillLight=null,skyMesh=null,skyUniforms=null;
-var waterUniforms=null,farGround=null,envRT=null,pmrem=null;
+var waterUniforms=null,farGround=null,envRT=null,pmrem=null,envCache={};
 var trackGroup=null,boatGroup=null,transparentHide=[];
 var reflectionRT=null,virtualCamera=null,reflMatrix=new THREE.Matrix4();
 var reflClipPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0.05);
@@ -2285,7 +2378,7 @@ var SKY_FRAG=[
  " #include <colorspace_fragment>",
  "}"].join("\n");
 
-function init3D(){
+function* initSteps(){
   /* antialias off: the composer RT carries the MSAA (2x phone /
      4x laptop); canvas MSAA behind a full-screen quad only burns
      bandwidth. Direct render happens only on software GL. */
@@ -2304,7 +2397,7 @@ function init3D(){
   scene.fog=new THREE.FogExp2(0xcfeef5,.0015);
   camera=new THREE.PerspectiveCamera(64,1,.1,1100);
   camera.position.set(0,8,-16);
-  buildTextures();buildMaterials();buildDecorGeos();
+  yield* buildTextures();buildMaterials();yield;yield* buildDecorGeos();
   /* HDRI sky dome */
   skyUniforms={topColor:{value:new THREE.Color("#3d9be0")},
     horizonColor:{value:new THREE.Color("#dff4f8")},
@@ -2338,8 +2431,8 @@ function init3D(){
   farGround.rotation.x=-Math.PI/2;farGround.position.y=-2.7;
   farGround.receiveShadow=true;scene.add(farGround);
   boatGroup=new THREE.Group();scene.add(boatGroup);
-  buildBoats3D();
-  initParticles();initVolumetric();initRain();initRainbow();initBirds();
+  yield* buildBoats3D();
+  initParticles();initVolumetric();initRain();initRainbow();initBirds();yield;
   /* planar reflection target + virtual camera */
   reflectionRT=new THREE.WebGLRenderTarget(512,512);
   virtualCamera=new THREE.PerspectiveCamera();
@@ -2397,6 +2490,7 @@ function init3D(){
   pickStartTier();
   applyTier();
 }
+function init3D(){var it=initSteps(),r;do{r=it.next();}while(!r.done);}
 function applyTheme(){
   if(!renderer)return;
   var t=TRACKS[trackIdx],th=theme(),sd=sunDirVec(th);curSunDir=sd;
@@ -2449,8 +2543,14 @@ function applyTheme(){
   MAT.window.emissiveIntensity=.22;
   MAT.city.emissiveIntensity=.1;
   MAT.lamp.emissiveIntensity=.85;
-  /* HDRI: PMREM-filter the procedural sky into an environment map */
+  /* HDRI: PMREM-filter the procedural sky into an environment map,
+     cached per decor so revisiting a map never re-filters */
   if(softwareGL&&envRT)return;
+  var envKey=t.decor;
+  if(envCache[envKey]){
+    scene.environment=envCache[envKey].texture;
+    if("environmentIntensity" in scene)scene.environmentIntensity=th.envI;
+    envRT=envCache[envKey];return;}
   var envScene=new THREE.Scene();
   var envSky=new THREE.Mesh(new THREE.SphereGeometry(50,24,14),
     new THREE.ShaderMaterial({uniforms:skyUniforms,vertexShader:SKY_VERT,
@@ -2466,8 +2566,10 @@ function applyTheme(){
   skyUniforms.cloudAmt.value=keepCloud;skyUniforms.starAmt.value=keepStars;
   scene.environment=newEnv.texture;
   if("environmentIntensity" in scene)scene.environmentIntensity=th.envI;
-  if(envRT)envRT.dispose();
-  envRT=newEnv;
+  envRT=newEnv;envCache[envKey]=newEnv;
+  var envKeys=Object.keys(envCache);
+  if(envKeys.length>4){var oldK=envKeys[0];
+    if(oldK!==envKey){envCache[oldK].dispose();delete envCache[oldK];}}
   envSky.geometry.dispose();sunBall.geometry.dispose();sunBall.material.dispose();
 }
 
@@ -2787,7 +2889,7 @@ function renderReflection(){
 
 /* ---- decor geometry library (merged, vertex-coloured) ---- */
 var GEO={};
-function buildDecorGeos(){
+function* buildDecorGeos(){
   var i,a;
   /* palm: curved trunk + drooping fronds */
   var palmParts=[];
@@ -2802,6 +2904,7 @@ function buildDecorGeos(){
   palmParts.push(part(new THREE.SphereGeometry(.42,8,6),"#7a4a21",1.1,8.35,.3));
   palmParts.push(part(new THREE.SphereGeometry(.42,8,6),"#7a4a21",1.65,8.3,-.25));
   GEO.palm=mergeParts(palmParts);
+  yield;
   /* pine */
   GEO.pine=mergeParts([
     part(new THREE.CylinderGeometry(.26,.4,3.4,7),"#5b3a1e",0,1.6,0),
@@ -2824,13 +2927,16 @@ function buildDecorGeos(){
         0,b2*1.3,0,1,.82,1));}
     return mergeParts(parts);}
   GEO.tree=canopyGeo(3.6,["#1f7a38","#35a854","#145c2a","#57c96b","#27803f"],false);
+  yield;
   GEO.mangrove=canopyGeo(2.8,["#145c2a","#2e9e4f","#0d4a22","#4cc463","#1c7a3c"],true);
+  yield;
   /* bush + reeds */
   var bushParts=[];
   [[0,.8,0,1.25],[-.95,.55,.3,.9],[.95,.6,-.25,.95],[.2,1.25,-.4,.85]].forEach(function(b3,i2){
     var g=new THREE.IcosahedronGeometry(b3[3],1);noiseDisplace(g,.22,.8,i2*5.1,false);
     bushParts.push(part(g,i2%2?"#35a854":"#27803f",b3[0],b3[1],b3[2],0,i2,0,1,.78,1));});
   GEO.bush=mergeParts(bushParts);
+  yield;
   var reedParts=[];
   for(i=0;i<9;i++){var dx=(i-4)*.34;
     reedParts.push(part(new THREE.ConeGeometry(.09,3.4+hash(i*3)*1.4,5),
@@ -2838,6 +2944,7 @@ function buildDecorGeos(){
     if(i%3===0)reedParts.push(part(new THREE.CapsuleGeometry(.13,.5,3,6),
       "#8a5a33",dx,3.5+hash(i*3)*1.2,hash(i*7)*.7-.35));}
   GEO.reeds=mergeParts(reedParts);
+  yield;
   /* rock cluster (noise displaced, AO-dark base via vertex colour) */
   var rockParts=[];
   [[0,.9,0,1.9],[-1.5,.55,.6,1.15],[1.5,.65,-.4,1.3],[.5,1.7,-.5,1.05]].forEach(function(r3,i3){
@@ -2845,8 +2952,10 @@ function buildDecorGeos(){
     noiseDisplace(g,.42,.7,i3*7.9,true);
     rockParts.push(part(g,i3%2?"#8b98a3":"#76838e",r3[0],r3[1],r3[2],0,i3*1.7,0,1,.78,1));});
   GEO.rock=mergeParts(rockParts);
+  yield;
   /* house: walls / roof / windows / stilts as separate instanced sets */
   GEO.houseWall=part(new THREE.BoxGeometry(6.4,3.8,5.4),null,0,1.9,0);
+  yield;
   GEO.houseRoof=mergeParts([
     part(prismGeo(7.6,2.5,6.4),"#ffffff",0,3.8,0),
     part(new THREE.BoxGeometry(.7,1.6,.7),"#9aa2a8",1.9,5.6,-1.2)]);
@@ -2855,21 +2964,25 @@ function buildDecorGeos(){
     winParts.push(part(new THREE.BoxGeometry(1.15,1.35,.1),null,w2[0],w2[1],w2[2]));});
   winParts.push(part(new THREE.BoxGeometry(1.3,2.5,.12),null,0,1.25,2.72));
   GEO.houseWin=mergeParts(winParts);
+  yield;
   var stiltParts=[];
   [[-2.6,-2.1],[2.6,-2.1],[-2.6,2.1],[2.6,2.1],[0,-2.1],[0,2.1]].forEach(function(s2){
     stiltParts.push(part(new THREE.CylinderGeometry(.17,.2,3.4,6),"#6b4a2a",s2[0],-1.4,s2[1]));});
   GEO.stilts=mergeParts(stiltParts);
+  yield;
   /* lantern post */
   GEO.lanternPole=mergeParts([
     part(new THREE.CylinderGeometry(.11,.14,4.6,6),"#3a2a18",0,2.3,0),
     part(new THREE.CylinderGeometry(.08,.08,1.3,5),"#3a2a18",.55,4.55,0,0,0,Math.PI/2)]);
   GEO.lanternHead=part(new THREE.SphereGeometry(.42,10,8),null,1.15,4.15,0,0,0,0,1,1.25,1);
+  yield;
   /* beach umbrella */
   var umbParts=[part(new THREE.CylinderGeometry(.07,.09,3.4,6),"#8a5a33",0,1.7,0,0,0,.1)];
   for(i=0;i<6;i++){a=i/6*6.283;
     umbParts.push(part(new THREE.ConeGeometry(2.5,1.0,3,1,false,a,1.05),
       i%2?"#ffffff":"#e8542f",.34,3.55,0,0,0,0));}
   GEO.umbrella=mergeParts(umbParts);
+  yield;
   /* anchored fishing boat with sail */
   GEO.anchored=mergeParts([
     part(new THREE.CylinderGeometry(1.05,.32,5.6,8),"#a9744f",0,.35,0,Math.PI/2,0,0,1,1,.62),
@@ -2907,7 +3020,9 @@ function buildDecorGeos(){
     part(new THREE.ConeGeometry(.2,.62,7),"#ffb703",0,.9,1.28,Math.PI/2,0,0,1.25,.55,1)]);
   /* city / harbour */
   GEO.cityBlock=part(new THREE.BoxGeometry(13,1,11),null,0,.5,0);
+  yield;
   GEO.container=part(new THREE.BoxGeometry(6.2,2.7,2.6),"#ffffff",0,1.35,0);
+  yield;
   GEO.crane=mergeParts([
     part(new THREE.BoxGeometry(1.1,15,1.1),"#e8a33d",0,7.5,0),
     part(new THREE.BoxGeometry(17,.9,.9),"#e8a33d",-4,15,0),
@@ -2916,12 +3031,14 @@ function buildDecorGeos(){
     part(new THREE.BoxGeometry(2.6,2.2,2.2),"#c9822e",2.8,13.6,0)]);
   /* flag pole + triangle flag */
   GEO.flagPole=part(new THREE.CylinderGeometry(.07,.1,5.6,6),"#6b4a2a",0,2.8,0);
+  yield;
   var flagShape=new THREE.BufferGeometry();
   flagShape.setAttribute('position',new THREE.Float32BufferAttribute(
     [0,0,0, 2.3,-.55,0, 0,-1.15,0],3));
   flagShape.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,.5,0,0],2));
   flagShape.computeVertexNormals();colored(flagShape,"#ffffff");flagShape.userData.shared=true;
   GEO.flag=flagShape;
+  yield;
   /* buoy */
   GEO.buoy=mergeParts([
     part(new THREE.ConeGeometry(.85,2.1,10),"#e63946",0,.75,0),
@@ -2952,6 +3069,7 @@ function buildDecorGeos(){
     launchParts.push(part(new THREE.BoxGeometry(3.24,.72,.95),"#20303a",0,1.85,lz));
     launchParts.push(part(new THREE.BoxGeometry(3.04,.66,.9),"#2c4a5e",0,3.85,lz+.2));}
   GEO.launch=mergeParts(launchParts);
+  yield;
   /* orange Rocket paddle steamer */
   GEO.rocket=mergeParts([
     part(new THREE.CylinderGeometry(1.6,.7,14,10),"#8a3324",0,.5,0,Math.PI/2,0,0,1,.72,1),
@@ -2973,6 +3091,7 @@ function buildDecorGeos(){
     shipParts.push(part(new THREE.BoxGeometry(2.05,1.55,4.6),contCols[(cs*2+cr)%6],
       cr?1.12:-1.12,3.35+(cs%2)*1.6,-4.5+cs*4.9));
   GEO.cargoShip=mergeParts(shipParts);
+  yield;
   /* wooden nouka with canopy */
   GEO.nouka=mergeParts([
     part(new THREE.CylinderGeometry(.85,.28,6.4,8),"#7a4a21",0,.32,0,Math.PI/2,0,0,1,.8,1),
@@ -2996,6 +3115,7 @@ function buildDecorGeos(){
     palaceParts.push(part(new THREE.BoxGeometry(1.05,2.5,.22),"#7a3a4a",px2,4.5,3.86));
     palaceParts.push(part(new THREE.BoxGeometry(1.05,1.7,.22),"#7a3a4a",px2,2.15,3.86));}
   GEO.palace=mergeParts(palaceParts);
+  yield;
   /* brick kiln: tapered chimney + mound (Turag banks) */
   GEO.kiln=mergeParts([
     part(new THREE.ConeGeometry(4.6,3.2,11),"#a0522d",0,1.4,0),
@@ -3011,12 +3131,14 @@ function buildDecorGeos(){
     bambooParts.push(part(new THREE.ConeGeometry(1.05,3.4,7),
       i%2?"#2e9e4f":"#57c96b",bx*1.5,9.4+hash(i*5)*2.4,bz*1.5,hash(i*13)*.7-.35,0,hash(i*17)*.7-.35,1,1,.45));}
   GEO.bamboo=mergeParts(bambooParts);
+  yield;
   /* banana plant (village banks) */
   var bananaParts=[part(new THREE.CylinderGeometry(.24,.4,3.6,7),"#7ab85c",0,1.8,0)];
   for(i=0;i<7;i++){a=i/7*6.283;
     bananaParts.push(part(new THREE.ConeGeometry(.55,4.6,5),i%2?"#35a854":"#57c96b",
       Math.cos(a)*1.7,4.3,Math.sin(a)*1.7,Math.sin(a)*1.15,0,-Math.cos(a)*1.15,1,1,.16));}
   GEO.banana=mergeParts(bananaParts);
+  yield;
   /* shapla water lily: pad + pink bloom */
   GEO.shapla=mergeParts([
     part(new THREE.CircleGeometry(1.05,12),"#2e9e4f",0,.06,0,-Math.PI/2,0,0),
@@ -3038,12 +3160,14 @@ function buildDecorGeos(){
     spikeParts.push(part(new THREE.ConeGeometry(.09,.95+hash(i*3)*.6,5),"#5d4a33",
       (hash(i*7)-.5)*7,.28,(hash(i*11)-.5)*5,hash(i)*.24-.12,0,hash(i*13)*.24-.12));
   GEO.rootSpikes=mergeParts(spikeParts);
+  yield;
   /* tea hedge rows (Surma / Sylhet tilas) */
   var teaParts=[];
   for(i=0;i<3;i++){var tg=new THREE.IcosahedronGeometry(1.5,1);
     noiseDisplace(tg,.16,.9,i*4.1,false);
     teaParts.push(part(tg,i%2?"#1c7038":"#27803f",0,.75,-2.6+i*2.6,0,i*1.2,0,1.7,.62,1.15));}
   GEO.teaHedge=mergeParts(teaParts);
+  yield;
   /* Ali Amjad clock tower (Surma bank, beside Keane Bridge) */
   GEO.clockTower=mergeParts([
     part(new THREE.BoxGeometry(2.2,9.5,2.2),"#e8dcc4",0,4.75,0),
@@ -3062,8 +3186,11 @@ function buildDecorGeos(){
   for(i=0;i<4;i++)ghatParts.push(part(new THREE.BoxGeometry(5.2,.42,1.15),"#c9bda6",
     0,.85-i*.34,-1.7+i*1.12));
   GEO.ghat=mergeParts(ghatParts);
+  yield;
   GEO.aoDisc=new THREE.CircleGeometry(1,18);GEO.aoDisc.userData.shared=true;
+  yield;
   GEO.foamRing=new THREE.RingGeometry(.82,1,26);GEO.foamRing.userData.shared=true;
+  yield;
 }
 /* placement tables: geometry + material + shadow behaviour */
 function decorSet(){
@@ -3125,9 +3252,10 @@ function placeHouse(placements,x,y,z,ry,s,h,stilt){
 function placeTree(placements,type,x,y,z,s,h){
   place(placements,type,x,y,z,h*6.28,s);
   place(placements,"aoDisc",x,y+.05,z,0,(type==="bush"?1.7:2.9)*s);}
-function generateDecor(placements,glowPts){
+function generateDecor(placements,glowPts,dFrom,dTo){
   var t=TRACKS[trackIdx],decor=t.decor,d,side;
-  for(d=36;d<t.len-16;d+=12){
+  var segFrom=dFrom==null?36:dFrom,segTo=dTo==null?t.len-16:Math.min(dTo,t.len-16);
+  for(d=segFrom;d<segTo;d+=12){
     for(side=-1;side<=1;side+=2){
       var h=hash(d*1.37+side*91.7+trackIdx*13.1);
       var h2=hash(d*2.91+side*47.3+trackIdx*7.7);
@@ -3286,6 +3414,7 @@ function generateDecor(placements,glowPts){
           terrainH(d,flat2)-.3,d+5,1.4+hf*.85,hf);}
     }
   }
+  if(dTo!=null&&dTo<t.len-16)return; /* segment call: landmarks run once, last */
   /* named landmarks: Ahsan Manzil (Buriganga), Ali Amjad clock (Surma) */
   if(decor==="rBuriganga")for(d=420;d<t.len-200;d+=1150){
     var ps=(Math.floor(d/1150)%2)?1:-1;
@@ -3338,9 +3467,10 @@ function generateDecor(placements,glowPts){
     place(placements,"foamRing",cx,.07,mid,0,is.w*halfAt(mid)*LAT*1.25,null,1,is.len*.58);
     place(placements,"aoDisc",cx,.05,mid,0,is.w*halfAt(mid)*LAT*1.1,null,1,is.len*.52);});
 }
-function instantiateDecor(placements,group){
+function instantiateDecor(placements,group,onlyType){
   var sets=decorSet(),CH=200;
   Object.keys(placements).forEach(function(type){
+    if(onlyType&&type!==onlyType)return;
     var def=sets[type],list=placements[type];if(!def||!list.length)return;
     var chunks={};
     list.forEach(function(p){var k=Math.floor(p.z/CH);
@@ -3373,8 +3503,10 @@ function instantiateDecor(placements,group){
         if(p.y<mny)mny=p.y;if(p.y>mxy)mxy=p.y;
         if(p.z<mnz)mnz=p.z;if(p.z>mxz)mxz=p.z;});
       var bcx=(mnx+mxx)/2,bcy=(mny+mxy)/2,bcz=(mnz+mxz)/2;
+      var pad=type==="mountain"?190:(type==="cityBlock"||type==="crane"||
+        type==="cargoShip"||type==="launch"||type==="rocket"||type==="palace")?70:34;
       var brad=Math.sqrt(Math.pow(mxx-bcx,2)+Math.pow(mxy-bcy,2)+
-        Math.pow(mxz-bcz,2))+26; /* + tallest decor / mountain reach */
+        Math.pow(mxz-bcz,2))+pad; /* side scenery must never pop out */
       im.boundingSphere=new THREE.Sphere(new THREE.Vector3(bcx,bcy,bcz),brad);
       group.add(im);});
   });
@@ -3392,16 +3524,27 @@ function bannerTexture(text,bg,fg){
   c.textAlign="center";c.textBaseline="middle";c.fillText(text,256,52);
   var t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;
   t.anisotropy=4;t.userData.own=true;return t;}
-function buildTrack3D(){
-  if(!renderer)return;
-  if(trackGroup){
-    scene.remove(trackGroup);
-    trackGroup.traverse(function(o){
-      if(o.geometry&&!o.geometry.userData.shared)o.geometry.dispose();
-      if(o.material&&o.material.userData&&o.material.userData.own){
-        if(o.material.map&&o.material.map.userData.own)o.material.map.dispose();o.material.dispose();}
-      if(o.isInstancedMesh)o.dispose();});
+function* disposeTrackGroup(){
+  if(!trackGroup)return;
+  scene.remove(trackGroup);
+  var objs=[];trackGroup.traverse(function(o){objs.push(o);});
+  trackGroup=null;
+  for(var i=0;i<objs.length;i++){
+    var o=objs[i];
+    if(o.geometry&&!o.geometry.userData.shared)o.geometry.dispose();
+    if(o.material&&o.material.userData&&o.material.userData.own){
+      if(o.material.map&&o.material.map.userData.own)o.material.map.dispose();o.material.dispose();}
+    if(o.isInstancedMesh)o.dispose();
+    if(i%50===49)yield;
   }
+}
+/* Map build as a step generator: every yield is a frame boundary the
+   prebuild pump can stop at, so building never freezes the menu,
+   the scroll, or the PLAY tap. buildTrack3D() runs it flat-out. */
+function* buildTrackSteps(){
+  if(!renderer)return;
+  yield* disposeTrackGroup();
+  warmedTrackIdx=-1;
   transparentHide=transparentHide.filter(function(o){return o.userData.keep;});
   trackGroup=new THREE.Group();scene.add(trackGroup);
   waterGroup=new THREE.Group();trackGroup.add(waterGroup);
@@ -3410,16 +3553,34 @@ function buildTrack3D(){
   if(!waterMat)makeWaterMaterial();
   if(waterUniforms&&reflectionRT)
     waterUniforms.reflectionMap.value=reflectionRT.texture;
-  var t=TRACKS[trackIdx],CH=340,d;
+  yield;
+  var t=TRACKS[trackIdx],CH=260,d;
   for(d=-60;d<t.len+120;d+=CH){
-    trackGroup.add(buildTerrainChunk(d,Math.min(d+CH,t.len+120)));
-    waterGroup.add(buildWaterChunk(d,Math.min(d+CH,t.len+120)));}
+    trackGroup.add(buildTerrainChunk(d,Math.min(d+CH,t.len+120)));yield;
+    waterGroup.add(buildWaterChunk(d,Math.min(d+CH,t.len+120)));yield;}
   var placements={},glowPts=[];
-  generateDecor(placements,glowPts);
-  buildBunting(placements);
-  instantiateDecor(placements,trackGroup);
-  buildIslands3D();buildBridges3D(glowPts);buildBanners3D();buildRainbows3D();buildBranchSigns();
-  buildObstacles3D();buildPickups3D();buildClouds3D();buildLighthouses3D(glowPts);
+  for(d=36;;d+=396){
+    generateDecor(placements,glowPts,d,d+396);yield;
+    if(d+396>=t.len)break;}
+  buildBunting(placements);yield;
+  var types=Object.keys(placements);
+  for(var ti=0;ti<types.length;ti++){
+    instantiateDecor(placements,trackGroup,types[ti]);yield;}
+  buildIslands3D();yield;
+  var plan=bridgePlan();
+  for(var bi=0;bi<plan.ds.length;bi++){
+    bridgeGroup(plan.ds[bi],plan.style,glowPts);yield;}
+  var nb=bannerCount();
+  for(var bn=0;bn<nb;bn++){buildBanners3D(bn);yield;}
+  buildRainbows3D();buildBranchSigns();yield;
+  buildObstacleGeos();yield;
+  for(var oi=0;oi<obstacles.length;oi+=5){
+    buildObstacles3D(oi,Math.min(oi+5,obstacles.length));yield;}
+  buildPickupGeos();yield;
+  for(var pi=0;pi<pickups.length;pi+=7){
+    buildPickups3D(pi,Math.min(pi+7,pickups.length));yield;}
+  buildClouds3D();yield;
+  buildLighthouses3D(glowPts);yield;
   if(glowPts.length){
     var gg=new THREE.BufferGeometry();
     gg.setAttribute('position',new THREE.Float32BufferAttribute(glowPts,3));
@@ -3427,8 +3588,53 @@ function buildTrack3D(){
       map:TEX.soft,transparent:true,opacity:.6,color:"#ffca6a",
       depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true}));
     glow.material.userData.own=true;glow.renderOrder=6;trackGroup.add(glow);}
-  applyTheme();
+  yield;
+  try{applyTheme();}catch(e){} /* PMREM env (cached per decor) */
   builtTrackIdx=trackIdx;
+  yield;
+}
+function buildTrack3D(){
+  var it=buildTrackSteps(),r;do{r=it.next();}while(!r.done);}
+/* Shader compile + texture upload + one real frame from the start
+   grid, all BEFORE the countdown — in slices, behind the menu. */
+function* warmSteps(want){
+  if(!renderer||builtTrackIdx!==want)return;
+  if(softwareGL){warmedTrackIdx=want;yield;return;}
+  var texes=[],seen={};
+  function collect(root){if(!root)return;root.traverse(function(o){
+    var m=o.material;if(!m)return;
+    (Array.isArray(m)?m:[m]).forEach(function(mm){
+      ["map","normalMap","roughnessMap","emissiveMap","alphaMap"].forEach(function(k){
+        var tx=mm[k];
+        if(tx&&tx.isTexture&&!seen[tx.uuid]){seen[tx.uuid]=1;texes.push(tx);}});});});}
+  collect(trackGroup);collect(boatGroup);collect(scene);
+  if(renderer.initTexture){
+    for(var i=0;i<texes.length;i+=6){
+      for(var j=i;j<Math.min(i+6,texes.length);j++){
+        try{renderer.initTexture(texes[j]);}catch(e){}}
+      yield;}
+  }
+  resetBoats();camInit=false;menuScroll=0; /* warm frame = start grid */
+  weather.warm=2;
+  spawnP3(worldX3(boats[PLAYER].dist,boats[PLAYER].x),1,boats[PLAYER].dist,
+    0,1,0,.05,.2,"#ffffff",9.8,0);
+  try{if(renderer.compile)renderer.compile(scene,camera);}catch(e){}
+  yield;
+  if(tier.refl>0){try{renderReflection();}catch(e){}yield;}
+  renderer.shadowMap.needsUpdate=true;
+  try{render3D(1/60,1);}catch(e){}
+  warmedTrackIdx=want;
+  yield;
+}
+function* buildJobSteps(want){
+  if(!renderer){
+    yield* initSteps();
+    resize();
+    if(!boats.length){buildWorld();resetBoats();}
+    yield;
+  }
+  if(builtTrackIdx!==want)yield* buildTrackSteps();
+  if(warmedTrackIdx!==want)yield* warmSteps(want);
 }
 function buildRainbows3D(){
   var t=TRACKS[trackIdx];
@@ -3608,7 +3814,7 @@ function bridgeGroup(d,style,glowPts){
   ao.rotation.x=-Math.PI/2;ao.position.set(cx,.06,d);ao.renderOrder=1;g.add(ao);
   trackGroup.add(g);
 }
-function buildBridges3D(glowPts){
+function bridgePlan(){
   var t=TRACKS[trackIdx],dec=t.decor;
   var style=dec==="padma"||dec==="rPadma"?"truss":
     dec==="rJamuna"?"trussRail":
@@ -3617,10 +3823,14 @@ function buildBridges3D(glowPts){
     dec==="rSangu"?"suspension":
     dec==="rBuriganga"||dec==="rTurag"||dec==="rMeghna"||dec==="harbor"?"concrete":"wood";
   var seg=style==="truss"||style==="trussRail"?460:
-    style==="barrage"?500:style==="arch"?450:410;
-  for(var d=seg;d<t.len-80;d+=seg)bridgeGroup(d,style,glowPts);
+    style==="barrage"?500:style==="arch"?450:410,ds=[];
+  for(var d=seg;d<t.len-80;d+=seg)ds.push(d);
+  return{style:style,ds:ds};}
+function buildBridges3D(glowPts){
+  var plan=bridgePlan();
+  plan.ds.forEach(function(d){bridgeGroup(d,plan.style,glowPts);});
 }
-function buildBanners3D(){
+function buildBanners3D(onlyIdx){
   var t=TRACKS[trackIdx];
   function banner(d,text,bg,fg,checkered){
     var lx=worldX3(d,-1.06),rx=worldX3(d,1.06),cx=(lx+rx)/2,span=rx-lx;
@@ -3649,11 +3859,15 @@ function buildBanners3D(){
       strip.rotation.x=-Math.PI/2;strip.position.set(cx,.09,d);
       strip.receiveShadow=true;strip.renderOrder=1;g.add(strip);}
     trackGroup.add(g);}
-  banner(0,"START","rgba(6,85,95,.95)","#ffffff",true);
+  var list=[[0,"START","rgba(6,85,95,.95)","#ffffff",true]];
   for(var d=500;d<t.len;d+=500)
-    banner(d,d+" m","rgba(247,127,0,.95)","#ffffff",false);
-  banner(t.len,t.decor==="golden"?"🏆 FINISH":"FINISH","rgba(6,55,65,.95)","#ffd23f",true);
+    list.push([d,d+" m","rgba(247,127,0,.95)","#ffffff",false]);
+  list.push([t.len,t.decor==="golden"?"🏆 FINISH":"FINISH","rgba(6,55,65,.95)","#ffd23f",true]);
+  if(onlyIdx!=null){var b=list[onlyIdx];if(b)banner(b[0],b[1],b[2],b[3],b[4]);return list.length;}
+  list.forEach(function(b){banner(b[0],b[1],b[2],b[3],b[4]);});
+  return list.length;
 }
+function bannerCount(){return Math.floor((TRACKS[trackIdx].len-1)/500)+2;}
 
 /* ---- new trap visuals: oil, net, croc, sandbar, current, coconut,
    jellyfish, seagull, waterwheel, ice, fog bank, pillar, falls, shark.
@@ -4204,9 +4418,9 @@ function buildObstacleGeos(){
   OBS_GEO.coral=mergeParts(coralParts);
   OBS_GEO.whirl=new THREE.CircleGeometry(4.6,26);OBS_GEO.whirl.userData.shared=true;
 }
-function buildObstacles3D(){
+function buildObstacles3D(from,to){
   buildObstacleGeos();
-  obstacles.forEach(function(o){
+  obstacles.slice(from||0,to==null?obstacles.length:to).forEach(function(o){
     var g=new THREE.Group();
     var x=worldX3(o.dist,o.x);
     if(buildTrapMesh(o,g)){}
@@ -4331,9 +4545,9 @@ function buildPickupGeos(){
     part(new THREE.BoxGeometry(.58,.85,.58),"#f2f5f7",-.85,-.35,0),
     part(new THREE.BoxGeometry(.58,.85,.58),"#f2f5f7",.85,-.35,0)]);
 }
-function buildPickups3D(){
+function buildPickups3D(from,to){
   buildPickupGeos();
-  pickups.forEach(function(k){
+  pickups.slice(from||0,to==null?pickups.length:to).forEach(function(k){
     var g=new THREE.Group();
     var mat=k.kind==="star"||k.kind==="coin"||k.kind==="double"?MAT.gold:MAT.animal;
     var m=new THREE.Mesh(PICK_GEO[k.kind],mat);
@@ -4449,9 +4663,13 @@ function updateBoatLabel(i){
   if(!boat3D[i]||!boats[i])return;
   var b=boats[i],txt=b.idx===PLAYER?"★ "+boatName(b):boatName(b);
   var bg=b.idx===PLAYER?"rgba(247,127,0,.97)":b.def.hull;
+  if(boat3D[i].label.userData.txt===txt+"|"+bg)return;
+  boat3D[i].label.userData.txt=txt+"|"+bg;
   var old=boat3D[i].label.material.map;
   boat3D[i].label.material.map=labelTexture(txt,bg);
   boat3D[i].label.material.needsUpdate=true;
+  if(renderer&&renderer.initTexture){
+    try{renderer.initTexture(boat3D[i].label.material.map);}catch(e){}}
   if(old)old.dispose();}
 function labelSprite(text,bg){
   var tex=labelTexture(text,bg);
@@ -4591,8 +4809,9 @@ function buildDriver3D(def){
   g.userData.head=head;g.userData.ears=ears;g.userData.tail=tail;g.userData.wheel=wheel;
   return g;
 }
-function buildBoats3D(){
-  boat3D=RACERS.map(function(def,idx){
+function* buildBoats3D(){
+  boat3D=[];
+  for(var idx=0;idx<RACERS.length;idx++){var def=RACERS[idx];
     var g=new THREE.Group();g.rotation.order="YXZ";
     /* glossy hull: clearcoat + roughness map kills plastic shine */
     var hullMat=new THREE.MeshPhysicalMaterial({vertexColors:true,
@@ -4766,9 +4985,10 @@ function buildBoats3D(){
     g.scale.setScalar(1.34);
     transparentHide.push(label);label.userData.keep=true;
     boatGroup.add(g);
-    return{group:g,driver:driver,motor:motor,wake:wake,wakeTex:wakeTex,
-      hullFoam:hullFoam,foamTex:foamTex,blob:blob,shield:shield,flame:flame,label:label};
-  });
+    boat3D.push({group:g,driver:driver,motor:motor,wake:wake,wakeTex:wakeTex,
+      hullFoam:hullFoam,foamTex:foamTex,blob:blob,shield:shield,flame:flame,label:label});
+    yield;
+  }
 }
 
 
@@ -5181,14 +5401,14 @@ function syncBoats(now,dt,alpha){
       b3.flame.rotation.z=turnAmt*.14;
       /* exhaust sparks streaming off the jet (rivals; player's GAS
          jet particles already spawn in the sim) */
-      if(i!==PLAYER&&Math.random()<dt*34*flameAmt*Math.max(quality,.5))
+      if(i!==PLAYER&&Math.random()<dt*(state==="countdown"?7:34)*flameAmt*Math.max(quality,.5))
         spawnP3(wx3-fxv*6.1,b.waveSm+.85,iDist-fzv*6.1,
           -fxv*(15+b.speed*.7)+weather.dir*weather.gust*3,
           .6+Math.random()*1.4,-fzv*(15+b.speed*.7),
           .3+Math.random()*.14,.42+Math.random()*.36,
           ["#ff7b1c","#ffb703","#ffd23f"][Math.floor(Math.random()*3)],1.2);
-    }else if(state==="racing"||state==="countdown"){
-      /* idle putter puffs from the exhaust */
+    }else if(state==="racing"){
+      /* idle putter puffs from the exhaust (not in countdown) */
       b.puffT=(b.puffT||Math.random()*.4)-dt;
       if(b.puffT<=0){b.puffT=.34+Math.random()*.22;
         spawnP3(wx3-fxv*6.0,b.waveSm+.8,iDist-fzv*6.0,
@@ -5310,7 +5530,7 @@ function syncWorld(now,dt,alpha){
     waterUniforms.reflectionStrength.value=reflStrengthNow();}
   /* god-ray shafts fade + switch off as the storm builds (sun is
      behind cloud anyway) — that budget pays for the rain */
-  if(volGroup)volGroup.visible=tier.vol>0&&shed<1&&wAmt<.4;
+  if(volGroup)volGroup.visible=tier.vol>0&&shed<1&&wAmt<.4&&state!=="countdown";
   if(volGroup&&volGroup.visible){
     var segZ=Math.round(focus/90)*90;
     volGroup.position.set(centerAt(clamp(segZ,0,TRACKS[trackIdx].len))*LAT,0,segZ+70);
@@ -5323,7 +5543,7 @@ function syncWorld(now,dt,alpha){
       volGroup.userData.strength*tier.vol*.34*(1-clamp(wAmt*2.2,0,1));
     volGroup.userData.mat.uniforms.uColor.value.set(th.sun);}
   if(mistGroup){
-    mistGroup.visible=tier.vol>0&&shed<1; /* big transparent planes: phone pays 0 */
+    mistGroup.visible=tier.vol>0&&shed<1&&state!=="countdown";
     var mSeg=Math.round(focus/46)*46;
     mistGroup.position.set(centerAt(clamp(mSeg,0,TRACKS[trackIdx].len))*LAT,0,mSeg+20);
     mistGroup.userData.mat.uniforms.uTime.value=now;
@@ -5338,7 +5558,7 @@ function syncWorld(now,dt,alpha){
         sp.position.x=sp.userData.baseX+Math.sin(now*.055+sp.userData.ph)*13;});
     lighthouseBeams.forEach(function(beam,i){beam.rotation.y=now*.7+i*2.1;});}
   animateTraps(now,focus,decorTick);
-  if(decorTick)bannerCloths.forEach(function(bc){
+  if(decorTick&&state!=="countdown")bannerCloths.forEach(function(bc){
     if(Math.abs(bc.dist-focus)>260)return;
     var pos=bc.mesh.geometry.attributes.position;
     for(var vi=0;vi<pos.count;vi++){
@@ -5349,7 +5569,7 @@ function syncWorld(now,dt,alpha){
   pickupMeshes.forEach(function(g){
     var kk=g.userData.k,far=Math.abs(kk.dist-focus)>300;
     g.visible=!kk.taken&&!far; /* distance-cull: not drawn at all */
-    if(kk.taken||far||!decorTick)return;
+    if(kk.taken||far||!decorTick||state==="countdown")return;
     g.position.y=1.7+Math.sin(now*3+kk.bob)*.34;
     g.userData.spin.rotation.y=now*2.6+kk.bob;
     var pulse=1+Math.sin(now*4+kk.bob)*.1;
@@ -5398,7 +5618,7 @@ function syncWorld(now,dt,alpha){
   /* bird flock crossing */
   if(birdGroup){
     var cycle=now%17;
-    birdGroup.visible=cycle<6.5&&tierIdx>0&&shed<1&&weather.amt<.3; /* birds shelter in storms */
+    birdGroup.visible=cycle<6.5&&tierIdx>0&&shed<1&&weather.amt<.3&&state!=="countdown";
     if(birdGroup.visible){
       var birdX=-90+cycle/6.5*220;
       birdGroup.position.set(centerAt(clamp(focus,0,TRACKS[trackIdx].len))*LAT+birdX,
@@ -5420,14 +5640,16 @@ function render3D(dt,alpha){
   syncWorld(now,dt,alpha==null?1:alpha);
   /* storm budget: the mirrored reflection render (a whole second
      scene pass) pauses while it rains and eases back as it clears */
-  var reflSkip=state==="menu"?Math.max(4,reflSkipEff):reflSkipEff;
+  var reflSkip=state==="menu"?Math.max(4,reflSkipEff):
+    state==="countdown"?0:reflSkipEff; /* countdown: no mirror pass */
   if(weather.amt>.3)reflSkip=0;
   else if(weather.amt>.12)reflSkip=reflSkip>0?reflSkip+4:0;
   if(tier.refl>0&&reflSkip>0&&frameCount%reflSkip===0)
     renderReflection();
   /* shadow map refreshes every 2nd frame (slower when shedding or
      storm-dimmed): the sun frustum is snapped, so no shimmer */
-  var shadowEvery=tier.shadowEvery+shed+(weather.amt>.3?1:0);
+  var shadowEvery=tier.shadowEvery+shed+(weather.amt>.3?1:0)+
+    (state==="countdown"?4:0);
   if(frameCount%shadowEvery===0)renderer.shadowMap.needsUpdate=true;
   if(tier.composer&&composer)composer.render();
   else renderer.render(scene,camera);
@@ -5447,6 +5669,7 @@ window.__ttPerf={frames:new Float32Array(240),fi:0,tier:"?",shed:0,dpr:1,calls:0
 function loop(nowMs){
   requestAnimationFrame(loop);
   var frameDt=Math.min(.1,(nowMs-lastT)/1000);lastT=nowMs;
+  pumpBuildJob(); /* menu/lobby/preparing slices; no-op in a race */
   if(state==="menu"&&(menuStatic()||nowMs-lastScrollMs<180)){
     /* Phone menu: no sim, no 3D render at all — the grid scrolls on
        a static backdrop. Desktop: freeze only while scrolling.
@@ -5457,6 +5680,7 @@ function loop(nowMs){
     frameEMA=frameEMA*.92+(frameDt*1000)*.08; /* reacts in ~12 frames */
     var pf=window.__ttPerf;pf.frames[pf.fi]=frameDt*1000;pf.fi=(pf.fi+1)%240;
     adaptQuality(frameDt);}
+  if(state==="preparing"){acc=0;updateEngine();return;}
   if(state!=="paused"&&state!=="opening"){
     acc+=Math.min(frameDt,.05);
     var steps=0;
@@ -5619,11 +5843,19 @@ function normCode(v){
   return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^TT/,"").slice(0,6);}
 function roomDisplay(){return "TT-"+NET.code;}
 function inviteUrl(){
-  return location.origin+location.pathname+"?room="+encodeURIComponent(NET.code);}
+  return "https://whitecatstudio56.github.io/turbo-tide/?room="+
+    encodeURIComponent(NET.code);}
 function lobbyStatus(t){$("lobbyStatus").textContent=t;}
 function cleanName(v){
   v=String(v||"").replace(/[<>&"']/g,"").trim().slice(0,12);
   return v||"Player";}
+function sanitizeSeats(seats){
+  if(!Array.isArray(seats))return[null,null,null,null,null,null];
+  return seats.slice(0,6).map(function(s){
+    if(!s||typeof s!=="object")return null;
+    return{clientId:String(s.clientId||""),name:cleanName(s.name),
+      ready:!!s.ready,connected:!!s.connected,
+      lastSeen:+s.lastSeen||0,host:!!s.host};});}
 function humanCount(){
   return NET.seats.filter(function(s){return !!s;}).length;}
 function seatByClient(cid){
@@ -5658,8 +5890,8 @@ function transportOnline(){
   if(!NET.online){
     NET.online=true;
     lobbyRefresh();
-    if(NET.role==="host")lobbyStatus("● Online — share the code!");
-    else if(NET.mySeat<0)lobbyStatus("● Online — joining…");
+    if(NET.role==="host")lobbyStatus("● Share code");
+    else if(NET.mySeat<0)lobbyStatus("● Joining…");
   }
   netFlush();
   if(NET.role==="guest"&&NET.mySeat<0)sendHello();
@@ -5735,7 +5967,7 @@ function makeRoomCode(){
   return code;
 }
 function openLobby(){
-  initAudio();
+  initAudio();lobbyPrebuild();
   $("menu").classList.add("hidden");
   $("lobbyOverlay").classList.remove("hidden");
   lobbyRefresh();
@@ -5756,7 +5988,7 @@ function createRoom(){
 }
 function joinRoom(raw){
   var code=normCode(raw);
-  if(code.length<6){lobbyStatus("Type the 6-letter code");$("joinInput").focus();return;}
+  if(code.length<6){lobbyStatus("Code?");$("joinInput").focus();return;}
   leaveOnline(false);
   NET.active=true;NET.role="guest";NET.code=code;
   NET.name=cleanName($("nameInput").value);
@@ -5787,13 +6019,12 @@ function leaveOnline(sendBye){
   lobbyRefresh();
 }
 function lobbyPrebuild(){
-  /* build the chosen map behind the lobby so START is instant */
-  if(!renderer||builtTrackIdx===trackIdx)return;
-  var want=trackIdx;
-  setTimeout(function(){
-    if(NET.active&&state==="menu"&&builtTrackIdx!==want&&trackIdx===want)
-      buildTrack3D();
-  },500);
+  /* build + warm the chosen map behind the lobby so START is instant */
+  if(buildJob&&buildJob.track!==trackIdx)buildJob=null;
+  startPrebuild();
+}
+function lobbyMapChanged(){
+  buildWorld();resetBoats();applyNetSeats();lobbyPrebuild();
 }
 function broadcastLobby(){
   if(NET.role!=="host")return;
@@ -5827,28 +6058,39 @@ function lobbyRefresh(){
   var allReady=humans>=2&&NET.seats.every(function(s){return !s||s.ready;});
   var startBtn=$("startOnlineBtn");
   startBtn.disabled=!(host&&allReady);
-  startBtn.textContent=host?"▶ START":"▶ Host starts";
-  var html="";
+  startBtn.textContent=host?"▶ START":"⏳";
+  /* seat rows built with textContent only: peer names never touch
+     innerHTML, so a crafted name cannot inject markup */
+  var list=$("seatList"),sig="";
   for(var i=0;i<6;i++){
-    var s=NET.seats[i],def=RACERS[i];
-    var who=s?s.name:"Computer";
-    var tag=s?(i===NET.mySeat?"YOU":s.host?"HOST":"")+
-      (s.connected?(s.ready?" · ✅ READY":" · …"):" · left"):"🤖";
-    html+='<button class="seat'+(i===NET.mySeat?" me":"")+'" data-seat="'+i+'">'+
-      '<span class="dot" style="background:'+def.hull+'"></span>'+
-      '<span class="who">'+who+' <span style="color:#6b8a8e;font-size:11px">'+
-        (def.name==="YOU"?"CAT":def.name)+'</span></span>'+
-      '<span class="tag'+(s&&s.ready?" rdy":"")+'">'+tag+'</span></button>';
+    var s0=NET.seats[i];
+    sig+=(s0?s0.name+"|"+(s0.ready?1:0)+(s0.connected?1:0)+(s0.host?1:0):"-")+
+      (i===NET.mySeat?"*":"")+";";}
+  if(list._sig!==sig){list._sig=sig;list.textContent="";
+    for(var i2=0;i2<6;i2++){
+      (function(seat){
+        var s=NET.seats[seat],def=RACERS[seat];
+        var btn=document.createElement("button");
+        btn.className="seat"+(seat===NET.mySeat?" me":"");
+        var dot=document.createElement("span");
+        dot.className="dot";dot.style.background=def.hull;
+        var who=document.createElement("span");
+        who.className="who";
+        who.textContent=s?s.name:["🦊","🐰","🐱","🐼","🐯","🦌"][seat];
+        var tag=document.createElement("span");
+        tag.className="tag"+(s&&s.ready?" rdy":"");
+        tag.textContent=s?(!s.connected?"left":s.ready?"✅":
+          seat===NET.mySeat?"YOU":s.host?"HOST":"…"):"";
+        btn.appendChild(dot);btn.appendChild(who);btn.appendChild(tag);
+        btn.addEventListener("click",function(){requestSeat(seat);});
+        list.appendChild(btn);
+      })(i2);
+    }
   }
-  var list=$("seatList");
-  if(list._h!==html){list._h=html;list.innerHTML=html;
-    Array.prototype.forEach.call(list.querySelectorAll(".seat"),function(el){
-      el.addEventListener("click",function(){
-        requestSeat(parseInt(el.getAttribute("data-seat"),10));});});}
 }
 function requestSeat(seat){
   if(!NET.active||seat===NET.mySeat)return;
-  if(NET.seats[seat]){lobbyStatus("That seat is taken");return;}
+  if(NET.seats[seat]){lobbyStatus("Taken");return;}
   if(NET.role==="host"){
     NET.seats[seat]=NET.seats[NET.mySeat];
     NET.seats[NET.mySeat]=null;
@@ -5896,7 +6138,7 @@ function netHandle(msg,conn){
     if(!NET.seats[fromSeat].connected){
       NET.seats[fromSeat].connected=true;
       if(boats[fromSeat])boats[fromSeat].netGhost=false;
-      toast("🌐 "+NET.seats[fromSeat].name+" is back!");
+      toast("🌐 "+NET.seats[fromSeat].name+" 👋");
       broadcastLobby();lobbyRefresh();}
   }
   if(NET.role==="guest"&&msg.from&&NET.seats.some(function(s){
@@ -5910,24 +6152,24 @@ function netHandle(msg,conn){
       netSend({type:"welcome",to:msg.from,seat:seat,
         seats:NET.seats,trackIdx:trackIdx});
       broadcastLobby();lobbyRefresh();
-      lobbyStatus("🌐 "+humanCount()+" players in the room");
+      lobbyStatus("🌐 "+humanCount()+"/6");
       break;
     case "welcome":
       if(NET.role!=="guest"||msg.to!==NET.clientId)return;
       NET.mySeat=msg.seat;PLAYER=msg.seat;
-      NET.seats=msg.seats;trackIdx=msg.trackIdx;
+      NET.seats=sanitizeSeats(msg.seats);trackIdx=msg.trackIdx;
       NET.hostLastSeen=Date.now();
-      lobbyStatus("✅ Joined! Tap Ready");
-      lobbyRefresh();lobbyPrebuild();
+      lobbyStatus("✅ Joined");
+      lobbyRefresh();lobbyMapChanged();
       break;
     case "full":
       if(NET.role==="guest"&&msg.to===NET.clientId&&NET.mySeat<0)
-        lobbyStatus("Room is full (6 players)");
+        lobbyStatus("Full (6)");
       break;
     case "lobby":
       if(NET.role!=="guest")return;
-      NET.seats=msg.seats;
-      if(msg.trackIdx!==trackIdx){trackIdx=msg.trackIdx;lobbyPrebuild();}
+      NET.seats=sanitizeSeats(msg.seats);
+      if(msg.trackIdx!==trackIdx){trackIdx=msg.trackIdx;lobbyMapChanged();}
       NET.hostLastSeen=Date.now();
       if(NET.mySeat>=0&&(!NET.seats[NET.mySeat]||
           NET.seats[NET.mySeat].clientId!==NET.clientId)){
@@ -5957,7 +6199,9 @@ function netHandle(msg,conn){
       break;
     case "start":
       if(NET.role!=="guest"||NET.started)return;
-      NET.started=true;NET.seats=msg.seats;trackIdx=msg.trackIdx;
+      NET.started=true;NET.seats=sanitizeSeats(msg.seats);
+      if(msg.trackIdx!==trackIdx){trackIdx=msg.trackIdx;buildWorld();}
+      else trackIdx=msg.trackIdx;
       NET.hostLastSeen=Date.now();
       NET.mySeat=seatByClient(NET.clientId);PLAYER=NET.mySeat;
       $("lobbyOverlay").classList.add("hidden");
@@ -5986,13 +6230,13 @@ function netHandle(msg,conn){
       if(msg.seat===PLAYER&&(state==="racing")){
         var p=boats[PLAYER];
         if(fx.shield>0)toast("🛡️ Shield!");
-        else{p.speed*=msg.kind==="anchor"?.5:.62;
+        else{p.speed=Math.max(4.5,p.speed*(msg.kind==="anchor"?.42:.55));p.trapDrag=1.0;
           p.spin+=(Math.random()>.5?1:-1)*.5;p.tiltV+=3;
           toast(msg.kind==="anchor"?"⚓ Anchored!":"💦 Splashed!");
           sfx.hit();splashAt(p.dist,p.x,20,"#ffffff",5);}}
       else if(NET.role==="host"&&boats[msg.seat]&&!boats[msg.seat].netHuman){
         var ab=boats[msg.seat];
-        ab.speed*=msg.kind==="anchor"?.5:.62;
+        ab.speed=Math.max(4.5,ab.speed*(msg.kind==="anchor"?.42:.55));ab.trapDrag=1.0;
         ab.spin+=.5;ab.tiltV+=3;}
       break;
     case "finish":
@@ -6006,12 +6250,12 @@ function netHandle(msg,conn){
         NET.seats[fromSeat].connected=false;
         NET.seats[fromSeat].ready=false;
         if(boats[fromSeat])boats[fromSeat].netGhost=true;
-        toast("🌐 "+NET.seats[fromSeat].name+" left — boat keeps racing");
+        toast("🌐 "+NET.seats[fromSeat].name+" left");
         broadcastLobby();lobbyRefresh();
       }else if(NET.role==="guest"){
         var hs=NET.seats.findIndex(function(s){return s&&s.host;});
         if(hs>=0&&msg.from===NET.seats[hs].clientId)
-          toast("🌐 Host left — race goes on!");}
+          toast("🌐 Host left");}
       break;
   }
 }
@@ -6066,9 +6310,9 @@ function netBoatStep(b,dt){
 function hostStartOnline(){
   if(NET.role!=="host")return;
   var humans=humanCount();
-  if(humans<2){lobbyStatus("Wait for a friend to join");return;}
+  if(humans<2){lobbyStatus("Need 2 players");return;}
   if(!NET.seats.every(function(s){return !s||s.ready;})){
-    lobbyStatus("Everyone must tap Ready");return;}
+    lobbyStatus("Waiting: ✅");return;}
   planWeather(); /* host decides the storm, everyone shares it */
   NET.started=true;
   var goAt=Date.now()+2700;
@@ -6094,7 +6338,7 @@ function netBackToLobby(){
   boats.forEach(function(b){b.dist=menuScroll+START_DIST[b.idx];
     b.x=b.def.lane;b.speed=11;});
   openLobby();
-  lobbyStatus(NET.role==="host"?"Tap Ready, then START":"Tap Ready — host starts");
+  lobbyStatus("✅ Ready?");
 }
 /* presence, hello retry, clock sync, state broadcast */
 setInterval(function(){
@@ -6104,9 +6348,9 @@ setInterval(function(){
     if(NET.mySeat<0&&now-NET.lastHello>1500){
       sendHello();
       if(now-NET.joinAt>20000&&!NET.online)
-        lobbyStatus("Still connecting… check the code / network");
+        lobbyStatus("Check code");
       else if(now-NET.joinAt>12000)
-        lobbyStatus("Waiting for the host… is the room open?");
+        lobbyStatus("Waiting…");
     }
     if(now-NET.lastPing>2000){
       NET.lastPing=now;
@@ -6119,7 +6363,7 @@ setInterval(function(){
       if(s&&!s.host&&s.connected&&now-s.lastSeen>5000){
         s.connected=false;s.ready=false;changed=true;
         if(boats[i])boats[i].netGhost=true;
-        toast("🌐 "+s.name+" dropped — boat keeps racing");
+        toast("🌐 "+s.name+" dropped");
       }});
     if(changed){broadcastLobby();lobbyRefresh();}
     if(now-NET.lastLobbyHb>3000){NET.lastLobbyHb=now;broadcastLobby();}
@@ -6148,7 +6392,7 @@ $("nameInput").addEventListener("change",function(){
 $("copyCodeBtn").addEventListener("click",function(){
   if(!NET.online)return;
   var code=roomDisplay();
-  function done(){lobbyStatus("📋 Code copied: "+code);}
+  function done(){lobbyStatus("📋 Copied");}
   if(navigator.clipboard&&navigator.clipboard.writeText)
     navigator.clipboard.writeText(code).then(done,function(){lobbyStatus(code);});
   else lobbyStatus(code);});
@@ -6161,7 +6405,7 @@ $("shareInviteBtn").addEventListener("click",function(){
       .catch(function(){});
   }else if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text+" "+url).then(function(){
-      lobbyStatus("🔗 Invite link copied!");},
+      lobbyStatus("🔗 Copied");},
       function(){lobbyStatus(url);});
   }else lobbyStatus(url);});
 $("readyBtn").addEventListener("click",function(){
@@ -6176,11 +6420,11 @@ $("startOnlineBtn").addEventListener("click",function(){
 $("mapPrevBtn").addEventListener("click",function(){
   if(NET.role!=="host")return;sfx.click();
   trackIdx=(trackIdx+TRACKS.length-1)%TRACKS.length;
-  broadcastLobby();lobbyRefresh();lobbyPrebuild();});
+  broadcastLobby();lobbyRefresh();lobbyMapChanged();});
 $("mapNextBtn").addEventListener("click",function(){
   if(NET.role!=="host")return;sfx.click();
   trackIdx=(trackIdx+1)%TRACKS.length;
-  broadcastLobby();lobbyRefresh();lobbyPrebuild();});
+  broadcastLobby();lobbyRefresh();lobbyMapChanged();});
 $("leaveLobbyBtn").addEventListener("click",function(){
   sfx.click();leaveOnline(true);toMenu();});
 /* invite link: ?room=CODE auto-joins after the opening tap */
@@ -6201,18 +6445,10 @@ if(inviteCode.length===6){
 }
 
 
-buildTrackCards();buildGapChips();
-/* heavy 3D init after first paint, and never while the player is
-   scrolling the map grid — it waits for a quiet moment */
-function initWhenQuiet(){
-  if(state==="menu"&&performance.now()-lastScrollMs<700){
-    setTimeout(initWhenQuiet,400);return;}
-  init3D();buildWorld();buildTrack3D();
-  if(state==="menu"||state==="opening")resetBoats();
-  resize();
-  if(state==="menu"&&!menuStatic())render3D(1/30,1);
-}
-setTimeout(initWhenQuiet,350);
+buildWorld();resetBoats();buildTrackCards();buildGapChips();
+/* 3D init + default map build in frame slices behind the opening
+   screen, so the first PLAY is already warm */
+setTimeout(function(){startPrebuild();},60);
 requestAnimationFrame(loop);
 </script>
 </body>
